@@ -1,0 +1,67 @@
+/* Monsters 2027 app styles
+   VOICE everyday team app for families
+   IDEA the Monsters team app as a parent opens it on game week
+   PICTURE the game-day card: next game, opponent, kickoff times by level
+   COLOUR black ground, grey panels, maroon actions, gold headings
+   TYPE Oswald + Inter
+   LAYOUT header + sticky section chips; cards in a grid; phone stacks */
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#1b1b1d;--panel2:#262629;--ink:#f4f4f5;--mute:#a1a1a8;--line:#333337;--gold:#fba504;--red:#9b0008;--redhi:#c3141c;--ok:#6fd39a}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:-.005em}
+h2{font-size:30px;color:var(--gold)}h3{font-size:19px;font-weight:500}
+.top{background:#000;border-bottom:3px solid var(--red);box-shadow:0 3px 0 var(--gold);margin-bottom:3px;padding:12px max(4vw,16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;gap:12px;align-items:center}.brand img{height:46px}
+.brand h1{font-size:22px;color:var(--gold)}.brand small{display:block;color:var(--mute);font-size:13px}
+.me{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;color:var(--ink);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--panel2);white-space:nowrap}
+nav a[aria-current=page]{background:var(--red);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:22px max(4vw,16px,env(safe-area-inset-right,0px)) 60px max(4vw,16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--mute);margin:4px 0 0;max-width:68ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.btn{border:1px solid var(--red);background:var(--red);color:#fff;font:600 14px Inter,sans-serif;padding:10px 16px;border-radius:10px;cursor:pointer;min-height:42px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:var(--redhi)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#55555b}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#3a0003}
+.btn.done{background:transparent;border-color:var(--ok);color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--panel2);color:var(--mute);white-space:nowrap}
+.tag.gold{background:#33270b;color:var(--gold)}.tag.red{background:#3a0d10;color:#ff8f8f}
+.game{background:linear-gradient(160deg,#1f1f22,#121213);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:16px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.vs{display:flex;align-items:center;gap:16px;margin:12px 0}
+.vs img{height:64px}.vs b{font:600 34px Oswald,sans-serif}
+.vs span{font:500 18px Oswald,sans-serif;color:var(--mute)}
+.kick{list-style:none;margin:0;padding:0}
+.kick li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.kick li:last-child{border:0}
+.t{font:600 20px Oswald,sans-serif;color:var(--gold);white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:7px 13px;border-radius:999px;font:500 14px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.price{font:600 24px Oswald,sans-serif}
+.img{aspect-ratio:16/9;border-radius:10px;display:grid;place-items:center;font:600 22px Oswald,sans-serif;color:#fff;text-align:center;padding:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{font:600 17px Oswald,sans-serif;color:var(--gold);width:56px}
+.slot{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.sched .d{font:600 17px Oswald,sans-serif;white-space:nowrap}.sched .d small{display:block;font:500 12px Inter,sans-serif;color:var(--mute)}
+label{font-size:13px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;border:1px solid #45454a;background:#111113;color:var(--ink)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.ok{background:#14301f;color:var(--ok);border-radius:10px;padding:12px}
+.cart{position:sticky;bottom:12px;background:#000;border:1px solid var(--gold);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.feed{display:flex;flex-direction:column;gap:12px}
+.feed .card{padding:14px 16px}
+.foot{color:#6f6f76;font-size:13px;text-align:center;padding:10px 16px 30px}
+@media(max-width:760px){.game,.two{grid-template-columns:minmax(0,1fr)}.me span{display:none}.sched li{grid-template-columns:92px minmax(0,1fr)}.sched li .tag{grid-column:2;justify-self:start}}
+@media(max-width:600px){h2{font-size:26px}.vs b{font-size:28px}.brand h1{font-size:19px}}
+.embed{width:100%;height:min(78vh,900px);min-height:560px;border:1px solid var(--line);border-radius:14px;background:#fff;display:block}
+.embedhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end}
