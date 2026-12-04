@@ -69,7 +69,7 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 .hi{font:600 26px Oswald,sans-serif;margin:0;color:var(--ink)}.sub{margin:0;color:var(--mute)}
 .next{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(150deg,#2a0406,#140203);border:1px solid #4a0c10;border-radius:16px;padding:16px;text-decoration:none;color:var(--ink)}
 .nextl{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.nextl b{font:600 22px Oswald,sans-serif}.nextl span:last-child{color:var(--mute);font-size:14px}
-.nextr{text-align:right}.nextr .t{font-size:28px;display:block}.nextr small{color:var(--mute);font-size:12px}
+.nextr{flex:none;width:64px;text-align:center;background:rgba(0,0,0,.35);border-radius:12px;padding:6px 0}.nextr .t{font-size:30px;display:block;line-height:1}.nextr small{display:block;color:var(--mute);font-size:12px;text-transform:uppercase;font-weight:600}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:1;background:var(--panel);border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;font-weight:600;font-size:13px;text-align:center;padding:8px}
 .tile:active{transform:scale(.97);background:var(--panel2)}
@@ -82,3 +82,5 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 @media(min-width:640px){.tile{aspect-ratio:auto;min-height:120px}.hi{font-size:30px}.home{max-width:720px}}
 @media(min-width:760px){.two{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.game{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sched li{grid-template-columns:110px minmax(0,1fr) auto}main{max-width:960px}}
 @media(max-width:420px){.sched li{grid-template-columns:76px minmax(0,1fr)}.sched li .tag{grid-column:2;justify-self:start}}
+.sched li.mo{display:block;font:600 15px Oswald,sans-serif;color:var(--gold);padding:16px 0 6px;border:0}
+.sched li.mo:first-child{padding-top:0}
