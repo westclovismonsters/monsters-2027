@@ -24,8 +24,7 @@ const ATTEND='https://script.google.com/macros/s/AKfycbztBKXQSnrEXbaYlD-5bPOkwzh
 const ATTEND_BACKUP='https://westclovismonsters.github.io/Attendance/attendance.html';
 const NSID_DOCS=['Birth certificate','School report card','Sports physical','Insurance card','Headshot'];
 const NSID_HINT={4:'Plain background. No hats or sunglasses.'};
-const NSID_KIDS=[{name:'Jordan Sample',team:'Junior · Football',docs:[{s:'appr',f:'birth-cert.pdf'},{s:'appr',f:'report-card.jpg'},{s:'review',f:'physical.pdf'},{s:'missing'},{s:'appr',f:'jordan-headshot.jpg'}]},
-{name:'Ava Sample',team:'Peewee · Cheer',docs:[{s:'review',f:'IMG_2041.jpg'},{s:'missing'},{s:'missing'},{s:'missing'},{s:'missing'}]}];
+const NSID_KIDS=[{name:'Jordan Sample',team:'Junior · Football',files:{}},{name:'Ava Sample',team:'Peewee · Cheer',files:{}}];
 const SIGNUPS='https://westclovismonsters.github.io/signups-2026/Signup/signup.html';
 const COMBINE='https://monsters-combine-2026.vercel.app';
 const EVENTS=[
@@ -106,14 +105,12 @@ rosters(){const r=ROSTERS[st.div];const cheer=st.div==='Cheer';return `<div><h2>
 combine(){return `<div class="embedhead"><div><h2>Combine Scores</h2><p class="lead">Results, records and the leaderboard from Combine day.</p></div><a class="btn ghost" href="${COMBINE}" target="_blank" rel="noopener">Open full screen</a></div><iframe class="embed" src="${COMBINE}" title="Monsters Combine" loading="lazy"></iframe>`},
 uniforms(){return `<div><h2>Uniform Fittings</h2><p class="lead">Fitting times open before fitting day.</p></div><div class="card"><h3>Not open yet</h3><p class="lead">We'll post fitting day details in the Parent Huddle and here when sign-ups open.</p></div>`},
 chats(){return `<div><h2>Chats</h2><p class="lead">Our chats live on GroupMe. Tap to open the app.</p></div><div class="grid">${CHATS.map(([t,u])=>`<div class="card" style="display:flex;flex-direction:column;gap:8px"><h3>${t}</h3>${u?`<a class="btn" href="${u}" target="_blank" rel="noopener">Open in GroupMe</a>`:`<button class="btn ghost" disabled>Link coming</button>`}</div>`).join('')}</div>`},
-nsid(){const S={missing:['Missing','red'],review:['Under review','gold'],appr:['Approved','appr']};
-return `<div><h2>NSID Docs</h2><p class="lead">Upload 4 documents and a headshot for each child. The board reviews each one before the season.</p></div>
+nsid(){return `<div><h2>NSID Docs</h2><p class="lead">Upload 4 documents and a headshot for each child.</p></div>
 <div class="demo">Preview with sample kids. Nothing is uploaded or saved yet.</div>
-${NSID_KIDS.map((k,ki)=>{const done=k.docs.filter(d=>d.s==='appr').length;return `<div class="card kid">
-<div class="kidhead"><span class="av">${k.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</span><div><b>${k.name}</b><small>${k.team}</small></div><span class="kc ${done===k.docs.length?'all':''}">${done}/${k.docs.length}</span></div>
-<div class="segs">${k.docs.map(d=>`<i class="${d.s}"></i>`).join('')}</div>
-${k.docs.map((d,di)=>`<div class="doc"><span class="di ${d.s}">${d.s==='appr'?'✓':d.s==='review'?'•':'!'}</span><div class="dn"><b>${NSID_DOCS[di]}</b>${NSID_HINT[di]?`<em class="hint">${NSID_HINT[di]}</em>`:''}<span class="tag ${S[d.s][1]}">${S[d.s][0]}</span>${d.f?`<small>${d.f}</small>`:''}</div>${d.s==='appr'?'':`<label class="btn ${d.s==='missing'?'':'ghost'} sm">${d.s==='missing'?'Upload':'Replace'}<input type="file" accept="${di===4?'image/*':'image/*,application/pdf'}" data-kid="${ki}" data-doc="${di}" hidden></label>`}</div>`).join('')}
-</div>`}).join('')}
+${NSID_KIDS.map((k,ki)=>`<div class="card kid">
+<div class="kidhead"><span class="av">${k.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</span><div><b>${k.name}</b><small>${k.team}</small></div></div>
+${NSID_DOCS.map((t,di)=>{const f=k.files[di];return `<div class="doc"><div class="dn"><b>${t}</b>${NSID_HINT[di]?`<em class="hint">${NSID_HINT[di]}</em>`:''}${f?`<small>${f}</small>`:''}</div><label class="btn ${f?'ghost':''} sm">${f?'Replace':'Upload'}<input type="file" accept="${di===4?'image/*':'image/*,application/pdf'}" data-kid="${ki}" data-doc="${di}" hidden></label></div>`}).join('')}
+</div>`).join('')}
 <p class="lead" style="margin:0;font-size:14px">Tip: snap a clear photo of each page, or upload a PDF.</p>`},
 attendance(){return `<div><h2>Attendance</h2><p class="lead">Take practice and game attendance.</p></div><div class="card" style="display:flex;flex-direction:column;gap:10px"><a class="btn" href="${ATTEND}" target="_blank" rel="noopener">Open attendance</a><a class="btn ghost" href="${ATTEND_BACKUP}" target="_blank" rel="noopener">Backup link</a><p class="lead" style="margin:0">Use the backup link only if the main one won't load.</p></div>`},
 merch(){return `<div><h2>Merch</h2><p class="lead">Monsters gear for players, cheer and fans.</p></div><div class="card"><h3>Link coming</h3><p class="lead" style="margin:0">The Monsters merch shop will open from here.</p></div>`},
@@ -130,7 +127,7 @@ addEventListener('hashchange',()=>{route=location.hash.slice(1);render();scrollT
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if('div' in d){st.div=d.div}else if('add' in d){st.cart[d.add]=(st.cart[d.add]||0)+1;st.paid=false}
  else if('clear' in d){st.cart={};st.paid=false}else if('pay' in d){st.paid=true}else return;render()});
-document.addEventListener('change',e=>{const i=e.target;if(i.dataset&&'kid' in i.dataset&&i.files[0]){NSID_KIDS[i.dataset.kid].docs[i.dataset.doc]={s:'review',f:i.files[0].name};render()}});
+document.addEventListener('change',e=>{const i=e.target;if(i.dataset&&'kid' in i.dataset&&i.files[0]){NSID_KIDS[i.dataset.kid].files[i.dataset.doc]=i.files[0].name;render()}});
 document.addEventListener('submit',e=>{e.preventDefault();st.sent=true;render()});
 render();
 }
