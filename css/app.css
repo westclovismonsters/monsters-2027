@@ -86,3 +86,12 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 .sched li.mo:first-child{padding-top:0}
 .scroll table.roster{min-width:0}
 .card .slot:last-child{border-bottom:0}
+.kicks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kicks div{background:rgba(0,0,0,.35);border-radius:10px;padding:6px 8px;text-align:center}
+.kicks small{display:block;color:var(--mute);font-size:11px;font-weight:600}.kicks b{font:600 18px Oswald,sans-serif;color:var(--gold)}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}.next .kicks{grid-column:1/-1}
+.sched li .gd{grid-column:1/-1}
+.gd summary{cursor:pointer;color:var(--gold);font-weight:600;font-size:13px;padding:2px 0;list-style:none}
+.gd summary::-webkit-details-marker{display:none}.gd summary::after{content:" ›"}.gd[open] summary::after{content:" ⌄"}
+.gmore{margin-top:6px}.gmore .slot{font-size:14px}.gmore .slot b,.gmore .slot a{text-align:right}.gmore a{color:var(--ink)}
+.adm{border-color:#4a3a10}

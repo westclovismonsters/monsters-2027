@@ -32,7 +32,7 @@ const EVENTS=[
  ['2026-08-03','Full pads football practice begins','Practice','6–8p'],
  ['2026-08-17','First day of school (CUSD)','Practice','No more Monday or Friday practices'],
  ['2026-08-22','GODYFL League Carnival','Event'],
- ['2026-08-29','@ Madtown Mayans','Away game','Madera'],
+ ['2026-08-29','@ Madtown Mayans','Away game'],
  ['2026-09-05','Bye week','Bye','No game'],
  ['2026-09-12','vs Clovis Sharks','Home game','Fresno State Tailgate 7:30p · Bulldog Stadium · $$'],
  ['2026-09-19','vs Clovis Stampede','Home game'],
@@ -45,6 +45,20 @@ const EVENTS=[
  ['2026-11-07','Playoffs: Semi-finals','Playoffs'],
  ['2026-11-14','Playoffs: Championship','Playoffs'],
  ['2026-11-21','Cheer Competition','Event']];
+// 2026 game details (from the 2026 Monsters Schedule post). t = kickoff [PW, JR, SR].
+const VO=['Valley Oak Elementary','465 E Chaplain Dr, Fresno, CA 93720'];
+const GD={
+'2026-08-29':{loc:'MLK Middle School',addr:'601 Lilly St, Madera, CA 93638',t:['1:00 PM','3:00 PM','5:00 PM'],q5:'4:30 PM (SR)',pay:'Zelle and cash'},
+'2026-09-12':{loc:VO[0],addr:VO[1],t:['9:00 AM','11:00 AM','1:00 PM'],q5:'10:30 AM (JR) · 12:30 PM (SR)',pay:'Tap Pay (cashless)'},
+'2026-09-19':{loc:VO[0],addr:VO[1],t:['9:00 AM','11:00 AM','1:00 PM'],q5:'12:30 PM (SR)',pay:'Tap Pay (cashless)'},
+'2026-09-26':{loc:'Location TBD',addr:'',t:['TBD','TBD','TBD'],q5:'TBD',pay:'GoFan, CashApp, Venmo, Zelle'},
+'2026-10-03':{loc:'Fresno High School',addr:'1839 N Echo Ave, Fresno, CA 93704',t:['9:00 AM','11:00 AM','1:00 PM'],q5:'10:30 AM (JR) · 12:30 PM (SR)',pay:'Tap Pay and cash'},
+'2026-10-10':{loc:VO[0],addr:VO[1],t:['9:00 AM','11:00 AM','1:00 PM'],q5:'10:30 AM (JR) · 12:30 PM (SR)',pay:'Tap Pay (cashless)'},
+'2026-10-17':{loc:'Clovis West High School',addr:'1070 E Teague Ave, Fresno, CA 93720',t:['3:00 PM','5:00 PM','7:00 PM'],q5:'2:30 PM (PW) · 4:30 PM (JR) · 6:30 PM (SR)',pay:'Tap Pay (cashless)'},
+'2026-10-24':{loc:'Dinuba Intermediate School',addr:'340 E. Kern St., Dinuba, CA 93618',t:['3:00 PM','5:00 PM','7:00 PM'],q5:'6:30 PM (SR)',pay:'Tap Pay, CashApp, cash'}};
+const maps=a=>'https://maps.google.com/?q='+encodeURIComponent(a);
+const kick=g=>`<div class="kicks">${['PW','JR','SR'].map((l,i)=>`<div><small>${l}</small><b>${g.t[i].replace(' PM','p').replace(' AM','a')}</b></div>`).join('')}</div>`;
+const gameMore=g=>`<div class="gmore"><div class="slot"><span>Where</span><b>${g.loc}</b></div>${g.addr?`<div class="slot"><span>Address</span><a href="${maps(g.addr)}" target="_blank" rel="noopener">${g.addr}</a></div>`:''}<div class="slot"><span>5th Quarter</span><b>${g.q5}</b></div><div class="slot"><span>Payment</span><b>${g.pay}</b></div></div>`;
 const fmt=(iso,o)=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',o);
 // Pretend "today" is in season so Home shows a real upcoming game while testing with 2026 data.
 const TODAY=new Date('2026-09-07T12:00:00');
@@ -61,7 +75,7 @@ let route=(location.hash||'#home').slice(1);
 const tagc=k=>k==='Home game'?'red':k==='Away game'||k==='Playoffs'?'gold':'';
 
 const V={
-home(){const n=NEXT;return `${n?`<a class="next" href="#schedule"><div class="nextl"><span class="tag gold">Next game · ${n[2]==='Home game'?'Home':'Away'}</span><b>${n[1]}</b>${n[3]?`<span>${n[3]}</span>`:''}</div><div class="nextr"><small>${fmt(n[0],{weekday:'short'})}</small><span class="t">${fmt(n[0],{day:'numeric'})}</span><small>${fmt(n[0],{month:'short'})}</small></div></a>`:''}
+home(){const n=NEXT;return `${n?`<a class="next" href="#schedule"><div class="nextl"><span class="tag gold">Next game · ${n[2]==='Home game'?'Home':'Away'}</span><b>${n[1]}</b><span>${GD[n[0]]?GD[n[0]].loc:''}</span>${n[3]?`<span>${n[3]}</span>`:''}</div><div class="nextr"><small>${fmt(n[0],{weekday:'short'})}</small><span class="t">${fmt(n[0],{day:'numeric'})}</span><small>${fmt(n[0],{month:'short'})}</small></div>${GD[n[0]]?kick(GD[n[0]]):''}</a>`:''}
 <nav class="tiles" aria-label="Sections">${TILES.map(([id,n])=>`<a class="tile" href="#${id}"><span class="ti">${ico(id,28)}</span><span>${n}</span></a>`).join('')}</nav>
 <h3 class="sec">Team news</h3><div class="feed">
 <div class="card"><b>Home game Saturday vs Clovis Sharks</b><p class="lead">Fresno State Tailgate follows at 7:30p at Bulldog Stadium ($$). Volunteer and snack spots are open.</p></div>
@@ -77,7 +91,7 @@ store(){const items=Object.entries(st.cart);const total=items.reduce((a,[i,q])=>
  return `<div><h2>Store</h2><p class="lead">Tickets, passes and volunteer buy-outs.</p></div><div class="grid">${STORE.map(([t,p,d,c,u],i)=>`<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="img" style="background:${c}">${t}</div><h3>${t}</h3><span class="lead" style="margin:0;font-size:14px">${d}</span><div class="row" style="justify-content:space-between"><span class="price">${p==='gofan'?'GoFan':p==null?'$—':'$'+p}</span>${p==='gofan'?(u?`<a class="btn" href="${u}" target="_blank" rel="noopener">Buy on GoFan</a>`:`<button class="btn ghost" disabled>Link coming</button>`):p==null?`<button class="btn ghost" disabled>Price coming</button>`:`<button class="btn" data-add="${i}">${st.cart[i]?'Add another':'Add to cart'}</button>`}</div></div>`).join('')}</div>
  ${items.length?`<div class="cart"><span>${items.map(([i,q])=>`${q} × ${STORE[i][0]}`).join(', ')}</span><div class="row"><b class="price" style="font-size:20px">$${total}</b><button class="btn gold" data-pay>Checkout</button><button class="btn ghost" data-clear>Clear</button></div>${st.paid?`<div class="ok" style="flex-basis:100%">Checkout isn't connected yet.</div>`:''}</div>`:''}`},
 volunteer(){return `<div class="embedhead"><div><h2>Volunteer &amp; snacks</h2><p class="lead">Every family covers 3 volunteer spots and one snack week.</p></div><a class="btn ghost" href="${SIGNUPS}" target="_blank" rel="noopener">Open full screen</a></div><iframe class="embed" src="${SIGNUPS}" title="Volunteer and snack sign-ups" loading="lazy"></iframe>`},
-schedule(){let m='';return `<div><h2>Season at a glance</h2><p class="lead">Schedule subject to change. Times, locations and uniform colors are shared in the Parent Huddle GroupMe.</p></div><div class="card"><ul class="sched">${EVENTS.map(([d,t,k,x])=>{const mo=fmt(d,{month:'long'});const h=mo!==m?(m=mo,`<li class="mo">${mo}</li>`):'';return h+`<li><span class="d">${fmt(d,{month:'short',day:'numeric'})}<small>${fmt(d,{weekday:'short'})}</small></span><span>${t}${x?`<br><span class="lead" style="margin:0;font-size:13px">${x}</span>`:''}</span><span class="tag ${tagc(k)}">${k}</span></li>`}).join('')}</ul><p class="lead" style="font-size:13px;margin-top:10px">$$ = additional cost</p></div>`},
+schedule(){let m='';return `<div><h2>Season at a glance</h2><p class="lead">Schedule subject to change. Uniform colors and updates are shared in the Parent Huddle GroupMe. Tap a game for kickoff times and details.</p></div><div class="card adm"><b>League admission</b><p class="lead" style="margin:2px 0 0">$8 general · $5 seniors (65+), veterans and students (K–12). No outside food or drinks, please support each team's snack bar.</p></div><div class="card"><ul class="sched">${EVENTS.map(([d,t,k,x])=>{const mo=fmt(d,{month:'long'});const h=mo!==m?(m=mo,`<li class="mo">${mo}</li>`):'';const g=GD[d];return h+`<li><span class="d">${fmt(d,{month:'short',day:'numeric'})}<small>${fmt(d,{weekday:'short'})}</small></span><span>${t}${g?`<br><span class="lead" style="margin:0;font-size:13px">${g.loc}</span>`:''}${x?`<br><span class="lead" style="margin:0;font-size:13px">${x}</span>`:''}</span><span class="tag ${tagc(k)}">${k}</span>${g?`<details class="gd"><summary>Kickoffs &amp; details</summary>${kick(g)}${gameMore(g)}</details>`:''}</li>`}).join('')}</ul><p class="lead" style="font-size:13px;margin-top:10px">$$ = additional cost</p></div>`},
 rosters(){const r=ROSTERS[st.div];const cheer=st.div==='Cheer';return `<div><h2>Rosters</h2></div><div class="tabs">${Object.keys(ROSTERS).map(d=>`<button data-div="${d}" aria-pressed="${st.div===d}">${d}</button>`).join('')}</div><p class="lead" style="margin:0">2026 ${st.div}${cheer?'':' team'} · ${GRADES[st.div]} · ${r.length} ${cheer?'cheerleaders':'players'}</p><div class="card scroll" style="padding:8px 12px"><table class="roster"><thead><tr>${cheer?'':'<th>#</th>'}<th>First</th><th>Last</th><th>Grade</th></tr></thead><tbody>${r.map(([n,f,l,g])=>`<tr>${cheer?'':`<td class="n">${esc(n)}</td>`}<td>${esc(f)}</td><td>${esc(l)}</td><td>${esc(g)}</td></tr>`).join('')}</tbody></table></div>`},
 combine(){return `<div class="embedhead"><div><h2>Combine</h2><p class="lead">Results, records and the leaderboard from Combine day.</p></div><a class="btn ghost" href="${COMBINE}" target="_blank" rel="noopener">Open full screen</a></div><iframe class="embed" src="${COMBINE}" title="Monsters Combine" loading="lazy"></iframe>`},
 uniforms(){return `<div><h2>Uniform fittings</h2><p class="lead">Fitting times open before fitting day.</p></div><div class="card"><h3>Not open yet</h3><p class="lead">We'll post fitting day details in the Parent Huddle and here when sign-ups open.</p></div>`},
