@@ -81,7 +81,7 @@ let route=(location.hash||'#home').slice(1);
 const tagc=k=>k==='Home game'?'red':k==='Away game'||k==='Playoffs'?'gold':'';
 
 const V={
-home(){const n=NEXT;return `<div class="intro"><h2>2026 Season</h2><p class="lead">Everything Monsters, all in one place</p></div>${n?`<a class="next" href="#schedule"><div class="nextl"><span class="tag gold">Next game · ${n[2]==='Home game'?'Home':n[2]==='Away game'?'Away':'Playoffs'}</span><b>${n[1]}</b><span>${GD[n[0]]?GD[n[0]].loc:''}</span>${n[3]?`<span>${n[3]}</span>`:''}</div><div class="nextr"><small>${fmt(n[0],{weekday:'short'})}</small><span class="t">${fmt(n[0],{day:'numeric'})}</span><small>${fmt(n[0],{month:'short'})}</small></div>${GD[n[0]]?kick(GD[n[0]]):''}</a>`:''}
+home(){const n=NEXT;return `<div class="intro"><h2>Welcome to the 2026 Season</h2><p class="lead">Everything Monsters, all in one place</p></div>${n?`<a class="next" href="#schedule"><div class="nextl"><span class="tag gold">Next game · ${n[2]==='Home game'?'Home':n[2]==='Away game'?'Away':'Playoffs'}</span><b>${n[1]}</b><span>${GD[n[0]]?GD[n[0]].loc:''}</span>${n[3]?`<span>${n[3]}</span>`:''}</div><div class="nextr"><small>${fmt(n[0],{weekday:'short'})}</small><span class="t">${fmt(n[0],{day:'numeric'})}</span><small>${fmt(n[0],{month:'short'})}</small></div>${GD[n[0]]?kick(GD[n[0]]):''}</a>`:''}
 <nav class="tiles" aria-label="Sections">${TILES.map(([id,n])=>`<a class="tile" href="#${id}"><span class="ti">${ico(id,28)}</span><span>${n}</span></a>`).join('')}</nav>
 <h3 class="sec">Team news</h3><div class="feed">
 <div class="card"><b>Home game Saturday vs Clovis Sharks</b><p class="lead">Fresno State Tailgate follows at 7:30p at Bulldog Stadium ($$). Volunteer and snack spots are open.</p></div>
