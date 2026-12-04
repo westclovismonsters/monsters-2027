@@ -97,3 +97,5 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 .adm{border-color:#4a3a10}
 .intro{margin:2px 0 14px}.intro h2{margin:0;line-height:1.1}.intro .lead{margin-top:2px}
 .intro h2{font-size:clamp(20px,6.4vw,26px);white-space:nowrap}
+.tiles{gap:8px;grid-auto-rows:1fr}.tile{padding:8px 4px;font-size:clamp(11px,3vw,13px);line-height:1.2;hyphens:auto;overflow-wrap:anywhere}
+.tile{overflow-wrap:normal}@media(max-width:359px){.tile{aspect-ratio:auto;min-height:96px}}
