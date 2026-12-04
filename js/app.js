@@ -2,6 +2,20 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LOGO='assets/logo.png';
 const NAV=[['home','Home'],['register','Registration'],['store','Store'],['volunteer','Volunteer & snacks'],['schedule','Schedule'],['rosters','Rosters'],['combine','Combine'],['uniforms','Uniform fittings'],['chats','Team chats'],['contact','Contact us']];
+const IC={home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+register:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
+store:'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+volunteer:'<path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/>',
+schedule:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+rosters:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2c1.8.8 3 2.9 3 5.8"/>',
+combine:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.5h4M18.5 6.5l1.5-1.5"/>',
+uniforms:'<path d="M8.5 3.5 3 6.5l2 4.5 3-1.2V20.5h8V9.8l3 1.2 2-4.5-5.5-3c-.6 1.6-2 2.6-3.5 2.6s-2.9-1-3.5-2.6z"/>',
+chats:'<path d="M4 5h16v11H10l-6 4z"/>',
+contact:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+back:'<path d="M15 5l-7 7 7 7"/>'};
+const ico=(k,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const TILES=[['register','Register'],['store','Store'],['volunteer','Sign-ups'],['schedule','Schedule'],['rosters','Rosters'],['combine','Combine'],['uniforms','Fittings'],['chats','Team chats'],['contact','Contact']];
+const TABS=[['home','Home'],['schedule','Schedule'],['store','Store'],['volunteer','Sign-ups'],['chats','Chats']];
 const GAMES=[['2027-09-11','Sep 11','vs Valley Rams','Home'],['2027-09-18','Sep 18','vs Northside Eagles','Home'],['2027-09-25','Sep 25','at Riverbend Hawks','Away'],['2027-10-02','Oct 2','at Eastlake Panthers','Away'],['2027-10-09','Oct 9','vs Sierra Bulldogs','Home'],['2027-10-16','Oct 16','vs Foothill Chargers','Home'],['2027-10-23','Oct 23','at Cedar Wolves','Away'],['2027-10-30','Oct 30','Playoffs, round 1','TBA']];
 const EVENTS=[['Feb 27','Sat','Early registration opens','Registration'],['Mar 29','Mon','Spring voluntary workouts begin','Practice'],['Jun 5','Sat','Monsters Combine & Cheer Showcase','Event'],['Jul 24','Sat','Uniform fitting day','Event'],['Aug 2','Mon','Full practice begins','Practice'],['Aug 21','Sat','Monsters Carnival','Event'],...GAMES.map(g=>[g[1],'Sat',g[2],g[3]==='TBA'?'Playoffs':g[3]+' game']),['Nov 13','Sat','End of season banquet','Event']];
 const NAMES={Senior:[['Marcus','Delgado',8,2],['Tyler','Nguyen',8,5],['Andre','Wilson',7,7],['Gavin','Ortiz',8,10],['Caleb','Brooks',7,12],['Jayden','Patel',8,21],['Ethan','Ramirez',7,24],['Liam','Foster',8,33],['Diego','Santos',7,44],['Owen','Mitchell',8,55],['Isaiah','Turner',7,62],['Nathan','Cho',8,75],['Xavier','Lopez',7,78]],
@@ -17,14 +31,15 @@ const st={div:'Junior',vday:'Sep 11',mine:{},cart:{},snack:{},sent:false,paid:fa
 let route=(location.hash||'#home').slice(1);
 
 const V={
-home(){return `<section class="game"><div><span class="tag gold">Home opener · Sat, Sep 11</span><div class="vs"><img alt="" src="${LOGO}"><div><b>Monsters</b><br><span>vs Valley Rams</span></div></div><p class="lead">West Clovis field. Gates open at 8:00 AM. Snack bar is cash and card.</p><div class="row" style="margin-top:12px"><a class="btn" href="#volunteer">Volunteer this game</a><a class="btn ghost" href="#store">Season pass $40</a></div></div>
-<div><h3 style="color:var(--gold);margin-bottom:6px">Kickoff times</h3><ul class="kick"><li><span class="t">9:00 AM</span><span>Peewee</span></li><li><span class="t">10:45 AM</span><span>Junior</span></li><li><span class="t">12:30 PM</span><span>Senior</span></li><li><span class="t">Halftime</span><span>Cheer performs at every game</span></li></ul></div></section>
-<div class="two"><div><h2 style="margin-bottom:10px">Team news</h2><div class="feed">
-<div class="card"><div class="row" style="justify-content:space-between"><b>Picture day moved to Aug 28</b><span class="tag">2 days ago</span></div><p class="lead">Wear home jerseys. Order forms go home at practice this week.</p></div>
-<div class="card"><div class="row" style="justify-content:space-between"><b>Volunteer spots open for the home opener</b><span class="tag">4 days ago</span></div><p class="lead">Each family covers 3 spots per season, or buy out for $50 per spot.</p></div>
-<div class="card"><div class="row" style="justify-content:space-between"><b>Carnival tickets on sale</b><span class="tag">1 week ago</span></div><p class="lead">Sat, Aug 21 at the field. Rides, food trucks and the team intro.</p></div></div></div>
-<div><h2 style="margin-bottom:10px">Your family</h2><div class="card"><div class="row" style="justify-content:space-between"><div><b>Elijah Reyes</b><br><span class="lead" style="margin:0">Junior · #1 · Grade 6</span></div><span class="tag gold">Registered</span></div>
-<div class="slot"><span>Volunteer spots</span><b>${1+Object.keys(st.mine).length} of 3</b></div><div class="slot"><span>Snack week</span><b>Sep 18</b></div><div class="slot" style="border:0"><span>Uniform fitting</span><b>Jul 24, 10:20 AM</b></div><a class="btn ghost" href="#chats" style="width:100%;margin-top:8px">Open Junior team chat</a></div></div></div>`},
+home(){return `<section class="hero"><div><p class="hi">Hi, Jessica</p><p class="sub">Elijah · Junior #1</p></div></section>
+<a class="next" href="#schedule"><div class="nextl"><span class="tag gold">Next game</span><b>vs Valley Rams</b><span>Sat, Sep 11 · Home opener</span></div><div class="nextr"><span class="t">10:45</span><small>Junior kickoff</small></div></a>
+<nav class="tiles" aria-label="Sections">${TILES.map(([id,n])=>`<a class="tile" href="#${id}"><span class="ti">${ico(id,28)}</span><span>${n}</span></a>`).join('')}</nav>
+<h3 class="sec">Team news</h3><div class="feed">
+<div class="card"><div class="row" style="justify-content:space-between"><b>Picture day moved to Aug 28</b><span class="tag">2d</span></div><p class="lead">Wear home jerseys. Order forms go home at practice this week.</p></div>
+<div class="card"><div class="row" style="justify-content:space-between"><b>Volunteer spots open for the opener</b><span class="tag">4d</span></div><p class="lead">Each family covers 3 spots per season, or buy out for $50 per spot.</p></div>
+<div class="card"><div class="row" style="justify-content:space-between"><b>Carnival tickets on sale</b><span class="tag">1w</span></div><p class="lead">Sat, Aug 21 at the field. Rides, food trucks and the team intro.</p></div></div>
+<h3 class="sec">Your family</h3><div class="card"><div class="row" style="justify-content:space-between"><div><b>Elijah Reyes</b><br><span class="lead" style="margin:0">Junior · #1 · Grade 6</span></div><span class="tag gold">Registered</span></div>
+<div class="slot"><span>Volunteer spots</span><b>1 of 3</b></div><div class="slot"><span>Snack week</span><b>Sep 18</b></div><div class="slot" style="border:0"><span>Uniform fitting</span><b>Jul 24, 10:20 AM</b></div></div>`},
 register(){return `<div><h2>Registration</h2><p class="lead">Register each athlete separately. Fees can be split into two payments.</p></div><div class="grid">${REG.map(([t,d,p,open])=>`<div class="card" style="display:flex;flex-direction:column;gap:8px"><h3>${t}</h3><span class="lead" style="margin:0">${d}</span><span class="price">$${p}</span>${open?`<button class="btn">Register</button>`:`<button class="btn ghost" disabled>Opens Aug 1</button>`}</div>`).join('')}</div>`},
 store(){const items=Object.entries(st.cart);const total=items.reduce((a,[i,q])=>a+STORE[i][1]*q,0);
  return `<div><h2>Store</h2><p class="lead">Tickets, passes and volunteer buy-outs.</p></div><div class="grid">${STORE.map(([t,p,d,c],i)=>`<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="img" style="background:${c}">${t}</div><h3>${t}</h3><span class="lead" style="margin:0;font-size:14px">${d}</span><div class="row" style="justify-content:space-between"><span class="price">${p==null?'GoFan':'$'+p}</span>${p==null?`<button class="btn ghost">Buy on GoFan</button>`:`<button class="btn" data-add="${i}">${st.cart[i]?'Add another':'Add to cart'}</button>`}</div></div>`).join('')}</div>
@@ -38,10 +53,12 @@ chats(){return `<div><h2>Team chats</h2><p class="lead">Our chats live on GroupM
 contact(){return `<div><h2>Contact us</h2><p class="lead">Questions go to the Monsters board. We reply within two days.</p></div><div class="two"><div class="card">${st.sent?`<div class="ok"><b>Thanks!</b> This preview doesn't send messages.</div>`:`<form id="cf" class="form"><label>Name<input required value="Jessica Reyes"></label><label>Email<input type="email" required value="jessica.reyes@example.com"></label><label>About<select><option>General</option><option>Registration</option><option>Volunteering</option><option>Senior</option><option>Junior</option><option>Peewee</option><option>Cheer</option></select></label><label style="grid-column:1/-1">Question<textarea rows="4" required></textarea></label><div><button class="btn">Send question</button></div></form>`}</div>
 <div class="card"><h3>Follow the Monsters</h3><p class="lead">Game photos, announcements and highlights.</p><div class="row" style="margin-top:10px"><button class="btn ghost">Instagram</button><button class="btn ghost">Facebook</button></div><p class="lead" style="margin-top:14px">westclovismonsters@gmail.com</p></div></div>`}
 };
-function render(){if(!V[route])route='home';
- document.getElementById('nav').innerHTML=NAV.map(([id,n])=>`<a href="#${id}" ${id===route?'aria-current="page"':''}>${n}</a>`).join('');
- document.getElementById('main').innerHTML=V[route]();
- const a=document.querySelector('nav a[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});}
+function render(){if(!V[route])route='home';const home=route==='home';
+ const title=(NAV.find(n=>n[0]===route)||['','Monsters'])[1];
+ document.getElementById('bar').innerHTML=home?`<div class="brand"><img alt="Monsters" src="${LOGO}"><div><h1>Monsters</h1><small>Youth Football &amp; Cheer · 2027</small></div></div><div class="av" aria-label="Signed in as Jessica R.">JR</div>`
+  :`<a class="backbtn" href="#home" aria-label="Back to home">${ico('back',24)}</a><h1 class="ptitle">${title}</h1><div class="av">JR</div>`;
+ document.getElementById('tabs').innerHTML=TABS.map(([id,n])=>`<a href="#${id}" ${id===route?'aria-current="page"':''}>${ico(id,22)}<span>${n}</span></a>`).join('');
+ const m=document.getElementById('main');m.className=home?'home':'inner';m.innerHTML=V[route]();}
 addEventListener('hashchange',()=>{route=location.hash.slice(1);render();scrollTo(0,0)});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if('vday' in d){st.vday=d.vday}else if('div' in d){st.div=d.div}else if('vol' in d){st.mine[d.vol]?delete st.mine[d.vol]:st.mine[d.vol]=1}
