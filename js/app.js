@@ -61,8 +61,7 @@ let route=(location.hash||'#home').slice(1);
 const tagc=k=>k==='Home game'?'red':k==='Away game'||k==='Playoffs'?'gold':'';
 
 const V={
-home(){const n=NEXT;return `<section class="hero"><div><p class="hi">Go Monsters!</p><p class="sub">2026 season · Youth Football &amp; Cheer</p></div></section>
-${n?`<a class="next" href="#schedule"><div class="nextl"><span class="tag gold">Next game · ${n[2]==='Home game'?'Home':'Away'}</span><b>${n[1]}</b>${n[3]?`<span>${n[3]}</span>`:''}</div><div class="nextr"><small>${fmt(n[0],{weekday:'short'})}</small><span class="t">${fmt(n[0],{day:'numeric'})}</span><small>${fmt(n[0],{month:'short'})}</small></div></a>`:''}
+home(){const n=NEXT;return `${n?`<a class="next" href="#schedule"><div class="nextl"><span class="tag gold">Next game · ${n[2]==='Home game'?'Home':'Away'}</span><b>${n[1]}</b>${n[3]?`<span>${n[3]}</span>`:''}</div><div class="nextr"><small>${fmt(n[0],{weekday:'short'})}</small><span class="t">${fmt(n[0],{day:'numeric'})}</span><small>${fmt(n[0],{month:'short'})}</small></div></a>`:''}
 <nav class="tiles" aria-label="Sections">${TILES.map(([id,n])=>`<a class="tile" href="#${id}"><span class="ti">${ico(id,28)}</span><span>${n}</span></a>`).join('')}</nav>
 <h3 class="sec">Team news</h3><div class="feed">
 <div class="card"><b>Home game Saturday vs Clovis Sharks</b><p class="lead">Fresno State Tailgate follows at 7:30p at Bulldog Stadium ($$). Volunteer and snack spots are open.</p></div>
@@ -88,7 +87,7 @@ contact(){return `<div><h2>Contact us</h2><p class="lead">Questions go to the Mo
 };
 function render(){if(!V[route])route='home';const home=route==='home';
  const title=(NAV.find(n=>n[0]===route)||['','Monsters'])[1];
- document.getElementById('bar').innerHTML=home?`<div class="brand"><img alt="Monsters" src="${LOGO}"><div><h1>Monsters</h1><small>Youth Football &amp; Cheer</small></div></div>`
+ document.getElementById('bar').innerHTML=home?`<div class="brand"><img alt="Monsters" src="${LOGO}"><div><h1>West Clovis Monsters</h1><small>Youth Football &amp; Cheer</small></div></div>`
   :`<a class="backbtn" href="#home" aria-label="Back to home">${ico('back',24)}</a><h1 class="ptitle">${title}</h1>`;
  document.getElementById('tabs').innerHTML=TABS.map(([id,n])=>`<a href="#${id}" ${id===route?'aria-current="page"':''}>${ico(id,22)}<span>${n}</span></a>`).join('');
  const m=document.getElementById('main');m.className=home?'home':'inner';m.innerHTML=V[route]();}
