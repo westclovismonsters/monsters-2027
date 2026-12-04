@@ -46,19 +46,19 @@ const EVENTS=[
  ['2026-11-07','Playoffs: Semi-finals','Playoffs'],
  ['2026-11-14','Playoffs: Championship','Playoffs'],
  ['2026-11-21','Cheer Competition','Event']];
-// 2026 game details (from the 2026 Monsters Schedule post). t = kickoff [PW, JR, SR].
+// 2026 game details (from the 2026 Monsters Schedule post). t = kickoff [Peewee, Junior, Senior].
 const VO=['Valley Oak Elementary','465 E Chaplain Dr, Fresno, CA 93720'];
 const GD={
-'2026-08-29':{loc:'MLK Middle School',addr:'601 Lilly St, Madera, CA 93638',t:['1:00 PM','3:00 PM','5:00 PM'],q5:'4:30 PM (SR)',pay:'Zelle and cash'},
-'2026-09-12':{loc:VO[0],addr:VO[1],t:['9:00 AM','11:00 AM','1:00 PM'],q5:'10:30 AM (JR) · 12:30 PM (SR)',pay:'Tap Pay (cashless)'},
-'2026-09-19':{loc:VO[0],addr:VO[1],t:['9:00 AM','11:00 AM','1:00 PM'],q5:'12:30 PM (SR)',pay:'Tap Pay (cashless)'},
+'2026-08-29':{loc:'MLK Middle School',addr:'601 Lilly St, Madera, CA 93638',t:['1:00 PM','3:00 PM','5:00 PM'],q5:'4:30 PM (Senior)',pay:'Zelle and cash'},
+'2026-09-12':{loc:VO[0],addr:VO[1],t:['9:00 AM','11:00 AM','1:00 PM'],q5:'10:30 AM (Junior) · 12:30 PM (Senior)',pay:'Tap Pay (cashless)'},
+'2026-09-19':{loc:VO[0],addr:VO[1],t:['9:00 AM','11:00 AM','1:00 PM'],q5:'12:30 PM (Senior)',pay:'Tap Pay (cashless)'},
 '2026-09-26':{loc:'Location TBD',addr:'',t:['TBD','TBD','TBD'],q5:'TBD',pay:'GoFan, CashApp, Venmo, Zelle'},
-'2026-10-03':{loc:'Fresno High School',addr:'1839 N Echo Ave, Fresno, CA 93704',t:['9:00 AM','11:00 AM','1:00 PM'],q5:'10:30 AM (JR) · 12:30 PM (SR)',pay:'Tap Pay and cash'},
-'2026-10-10':{loc:VO[0],addr:VO[1],t:['9:00 AM','11:00 AM','1:00 PM'],q5:'10:30 AM (JR) · 12:30 PM (SR)',pay:'Tap Pay (cashless)'},
-'2026-10-17':{loc:'Clovis West High School',addr:'1070 E Teague Ave, Fresno, CA 93720',t:['3:00 PM','5:00 PM','7:00 PM'],q5:'2:30 PM (PW) · 4:30 PM (JR) · 6:30 PM (SR)',pay:'Tap Pay (cashless)'},
-'2026-10-24':{loc:'Dinuba Intermediate School',addr:'340 E. Kern St., Dinuba, CA 93618',t:['3:00 PM','5:00 PM','7:00 PM'],q5:'6:30 PM (SR)',pay:'Tap Pay, CashApp, cash'}};
+'2026-10-03':{loc:'Fresno High School',addr:'1839 N Echo Ave, Fresno, CA 93704',t:['9:00 AM','11:00 AM','1:00 PM'],q5:'10:30 AM (Junior) · 12:30 PM (Senior)',pay:'Tap Pay and cash'},
+'2026-10-10':{loc:VO[0],addr:VO[1],t:['9:00 AM','11:00 AM','1:00 PM'],q5:'10:30 AM (Junior) · 12:30 PM (Senior)',pay:'Tap Pay (cashless)'},
+'2026-10-17':{loc:'Clovis West High School',addr:'1070 E Teague Ave, Fresno, CA 93720',t:['3:00 PM','5:00 PM','7:00 PM'],q5:'2:30 PM (Peewee) · 4:30 PM (Junior) · 6:30 PM (Senior)',pay:'Tap Pay (cashless)'},
+'2026-10-24':{loc:'Dinuba Intermediate School',addr:'340 E. Kern St., Dinuba, CA 93618',t:['3:00 PM','5:00 PM','7:00 PM'],q5:'6:30 PM (Senior)',pay:'Tap Pay, CashApp, cash'}};
 const maps=a=>'https://maps.google.com/?q='+encodeURIComponent(a);
-const kick=g=>`<div class="kicks">${['PW','JR','SR'].map((l,i)=>`<div><small>${l}</small><b>${g.t[i].replace(' PM','p').replace(' AM','a')}</b></div>`).join('')}</div>`;
+const kick=g=>`<div class="kicks">${['Peewee','Junior','Senior'].map((l,i)=>`<div><small>${l}</small><b>${g.t[i].replace(' PM','p').replace(' AM','a')}</b></div>`).join('')}</div>`;
 const gameMore=g=>`<div class="gmore"><div class="slot"><span>Where</span><b>${g.loc}</b></div>${g.addr?`<div class="slot"><span>Address</span><a href="${maps(g.addr)}" target="_blank" rel="noopener">${g.addr}</a></div>`:''}<div class="slot"><span>5th Quarter</span><b>${g.q5}</b></div><div class="slot"><span>Payment</span><b>${g.pay}</b></div></div>`;
 const fmt=(iso,o)=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',o);
 // Pretend "today" is in season so Home shows a real upcoming game while testing with 2026 data.
