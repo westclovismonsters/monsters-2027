@@ -95,3 +95,4 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 .gd summary::-webkit-details-marker{display:none}.gd summary::after{content:" ›"}.gd[open] summary::after{content:" ⌄"}
 .gmore{margin-top:6px}.gmore .slot{font-size:14px}.gmore .slot b,.gmore .slot a{text-align:right}.gmore a{color:var(--ink)}
 .adm{border-color:#4a3a10}
+.intro{margin:2px 0 14px}.intro h2{margin:0;line-height:1.1}.intro .lead{margin-top:2px}
