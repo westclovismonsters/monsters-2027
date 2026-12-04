@@ -18,7 +18,7 @@ contact:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 
 back:'<path d="M15 5l-7 7 7 7"/>'};
 const ico=(k,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const TILES=[['register','Registration'],['nsid','NSID Docs'],['rosters','Rosters'],['schedule','Schedule'],['uniforms','Uniform Fittings'],['combine','Combine Scores'],['attendance','Attendance'],['volunteer','Volunteers & Snacks'],['store','Tickets & Passes'],['chats','Chats'],['merch','Merch'],['contact','Contact']];
-const TABS=[['home','Home'],['schedule','Schedule'],['store','Tickets'],['volunteer','Sign-ups'],['chats','Chats']];
+const TABS=[['home','Home'],['schedule','Schedule'],['rosters','Rosters'],['attendance','Attendance'],['chats','Chats']];
 // 2026 season data (from the 2026 Season At-A-Glance and sign-up sites), used for testing.
 const ATTEND='https://script.google.com/macros/s/AKfycbztBKXQSnrEXbaYlD-5bPOkwzhYEi8AOVi9GFuZag6vGp-_HbhKeTAQO0lU3S7mVyKO/exec';
 const ATTEND_BACKUP='https://westclovismonsters.github.io/Attendance/attendance.html';
