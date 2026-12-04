@@ -87,12 +87,7 @@ const tagc=k=>k==='Home game'?'red':k==='Away game'||k==='Playoffs'?'gold':'';
 
 const V={
 home(){const n=NEXT;return `<div class="intro"><h2>Welcome to the 2026 Season</h2><p class="lead">Everything Monsters, all in one place</p></div>${n?`<a class="next" href="#schedule"><div class="nextl"><span class="tag gold">Next game · ${n[2]==='Home game'?'Home':n[2]==='Away game'?'Away':'Playoffs'}</span><b>${n[1]}</b><span>${GD[n[0]]?GD[n[0]].loc:''}</span>${n[3]?`<span>${n[3]}</span>`:''}</div><div class="nextr"><small>${fmt(n[0],{weekday:'short'})}</small><span class="t">${fmt(n[0],{day:'numeric'})}</span><small>${fmt(n[0],{month:'short'})}</small></div>${GD[n[0]]?kick(GD[n[0]]):''}</a>`:''}
-<nav class="tiles" aria-label="Sections">${TILES.map(([id,n])=>`<a class="tile" href="#${id}"><span class="ti">${ico(id,28)}</span><span>${n}</span></a>`).join('')}</nav>
-<h3 class="sec">Team news</h3><div class="feed">
-<div class="card"><b>Home game Saturday vs Clovis Sharks</b><p class="lead">Fresno State Tailgate follows at 7:30p at Bulldog Stadium ($$). Volunteer and snack spots are open.</p></div>
-<div class="card"><b>Practice moves to Tue–Thu</b><p class="lead">School started Aug 17. Football 6–8p, Cheer 6–7:30p. No Monday or Friday practices.</p></div>
-<div class="card"><b>Every family covers 3 volunteer spots</b><p class="lead">Sign up under Volunteers &amp; Snacks, or buy out a spot for $50 under Tickets &amp; Passes.</p></div></div>
-<h3 class="sec">Practice times</h3><div class="card"><div class="slot"><span>Football</span><b>Tue–Thu · 6–8p</b></div><div class="slot"><span>Cheer</span><b>Tue–Thu · 6–7:30p</b></div><div class="slot" style="border:0"><span>Where</span><b>Lincoln Elementary</b></div></div>`},
+<nav class="tiles" aria-label="Sections">${TILES.map(([id,n])=>`<a class="tile" href="#${id}"><span class="ti">${ico(id,28)}</span><span>${n}</span></a>`).join('')}</nav>`},
 register(){const teams=[['Senior','Grades 5–6'],['Junior','Grades 3–4'],['Peewee','Grades K–2'],['Cheer','Grades K–6']];
  const ev=[['Combine','Sat, Jun 6 · Combine & Cheer Showcase'],['Cheer Clinic','Sat, Aug 1 · 10a–12p · Central High'],['Cheer Competition','Sat, Nov 21']];
  return `<div><h2>Registration</h2><p class="lead">Register each athlete separately.</p></div>
