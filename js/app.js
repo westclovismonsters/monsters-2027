@@ -105,7 +105,7 @@ rosters(){const r=ROSTERS[st.div];const cheer=st.div==='Cheer';return `<div><h2>
 combine(){return `<div class="embedhead"><div><h2>Combine Scores</h2><p class="lead">Results, records and the leaderboard from Combine day.</p></div><a class="btn ghost" href="${COMBINE}" target="_blank" rel="noopener">Open full screen</a></div><iframe class="embed" src="${COMBINE}" title="Monsters Combine" loading="lazy"></iframe>`},
 uniforms(){return `<div><h2>Uniform Fittings</h2><p class="lead">Fitting times open before fitting day.</p></div><div class="card"><h3>Not Open Yet</h3><p class="lead">We'll post fitting day details in the Parent Huddle and here when sign-ups open.</p></div>`},
 chats(){return `<div><h2>Chats</h2><p class="lead">Our chats live on GroupMe. Tap to open the app.</p></div><div class="grid">${CHATS.map(([t,u])=>`<div class="card" style="display:flex;flex-direction:column;gap:8px"><h3>${t}</h3>${u?`<a class="btn" href="${u}" target="_blank" rel="noopener">Open in GroupMe</a>`:`<button class="btn ghost" disabled>Link coming</button>`}</div>`).join('')}</div>`},
-nsid(){return `<div><h2>NSID Docs</h2><p class="lead">Upload 4 documents and a headshot for each child.</p></div>
+nsid(){return `<div><h2>NSID Docs</h2><p class="lead">The GODYFL requires all athletes, both football and cheer, to be registered and verified via National Sports ID. We will need the following documents in order to verify your athlete before July 19, 2026.</p></div>
 <div class="demo">Preview with sample kids. Nothing is uploaded or saved yet.</div>
 ${NSID_KIDS.map((k,ki)=>`<div class="card kid">
 <div class="kidhead"><span class="av">${k.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</span><div><b>${k.name}</b><small>${k.team}</small></div></div>
