@@ -85,3 +85,4 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 .sched li.mo{display:block;font:600 15px Oswald,sans-serif;color:var(--gold);padding:16px 0 6px;border:0}
 .sched li.mo:first-child{padding-top:0}
 .scroll table.roster{min-width:0}
+.card .slot:last-child{border-bottom:0}
