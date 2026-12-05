@@ -187,3 +187,4 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 .slogo span{font:600 22px Oswald,sans-serif;color:#9b9ba1}
 .spons.t2 .slogo{aspect-ratio:1}
 .pbrand{flex:1;min-width:0}.pbrand>div{min-width:0}.pbrand img{height:34px;flex:none}.pbrand .ptitle{display:block;line-height:1.1}.psub{display:block;color:var(--mute);font-size:12px;font-weight:300;letter-spacing:.02em;margin-top:1px}
+.ptitle,.brand h1{text-transform:uppercase;letter-spacing:.02em}
