@@ -148,7 +148,7 @@ const PRACTICE=[
 // Game day logistics graphics or PDFs, keyed by game date
 const LOGISTICS=Object.fromEntries(Object.entries(GD).map(([d,g])=>[d,{title:g.n,file:'assets/logistics/'+d+'.jpg'}]));
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const catOf=([d,t,k])=>k==='Home game'||k==='Away game'||k==='Bye'?'game':k==='Playoffs'?'po':k==='Practice'?(/Cheer/.test(t)?'ch':/Football/.test(t)?'fb':'ev'):/Cheer/.test(t)?'ch':'ev';
+const catOf=([d,t,k])=>k==='Home game'||k==='Away game'||k==='Bye'?'game':k==='Playoffs'?'po':k==='Practice'?(/Cheer/.test(t)?'ch':/Football/.test(t)?'fb':'ev'):'ev';
 function dayItems(ds){const out=EVENTS.filter(e=>e[0]===ds).map(e=>({c:catOf(e),t:e[1],x:e[3]||(GD[e[0]]?GD[e[0]].loc:'')}));
  const wd=new Date(ds+'T12:00:00').getDay();
  PRACTICE.forEach(([sp,f,to,days,tm,wh,note])=>{if(ds<f||ds>to||!days.includes(wd))return;const c=sp==='Cheer'?'ch':'fb';if(out.some(o=>o.c===c))return;out.push({c,t:(/Possible/.test(note)?'Possible ':'')+sp+' Practice',x:[tm,wh].filter(Boolean).join(' · ')})});
@@ -257,7 +257,7 @@ const ANN={'Parent Huddle':[{by:'Monsters Board',ago:'2h',t:'Picture day is Tues
  'Cheer':[{by:'Cheer Head Coach',ago:'3h',t:'Bows and white shoes for Saturday. Arrive 30 minutes before kickoff.'}]};
 const LF=[{k:'Found',t:'Black Nike hoodie, youth M',w:'Lincoln Elementary, Tue practice',ago:'1d',hid:false},{k:'Lost',t:'Purple water bottle with name tag',w:'Valley Oak, Sep 12 game',ago:'3d',hid:false},{k:'Found',t:'Car keys with a Monsters keychain',w:'Snack bar, Sep 12',ago:'3d',hid:false}];
 const ALBUMS=[{t:'vs Clovis Stampede',d:'2026-09-19',n:0},{t:'vs Clovis Sharks',d:'2026-09-12',n:24},{t:'@ Madtown Mayans',d:'2026-08-29',n:31},{t:'GODYFL League Carnival',d:'2026-08-22',n:18}];
-const st={mc:'All',cv:'ann',ch:'Parent Huddle',role:'board',lfo:false,la:null,mon:null,day:null,div:'Senior',cart:{},sent:false,paid:false,cartopen:false};
+const st={cf:null,cfall:false,mc:'All',cv:'ann',ch:'Parent Huddle',role:'board',lfo:false,la:null,mon:null,day:null,div:'Senior',cart:{},sent:false,paid:false,cartopen:false};
 if(new URLSearchParams(location.search).has('paid')){st.paid='done';history.replaceState(null,'',location.pathname+location.hash)}
 let route=(location.hash||'#home').slice(1);
 const tagc=k=>k==='Home game'?'red':k==='Away game'||k==='Playoffs'?'gold':'';
@@ -272,8 +272,15 @@ function calView(){const ms=CAL_MONTHS;const tm=iso(TODAY).slice(0,7);if(st.mon=
  return `<div class="card cal"><div class="calh"><button class="iconbtn" data-mon="${st.mon-1}" ${st.mon?'':'disabled'} aria-label="Previous month">‹</button><b>${fmt(m+'-01',{month:'long',year:'numeric'})}</b><button class="iconbtn" data-mon="${st.mon+1}" ${st.mon<ms.length-1?'':'disabled'} aria-label="Next month">›</button></div>
 <div class="cgrid">${['S','M','T','W','T','F','S'].map(x=>`<span class="wd">${x}</span>`).join('')}${cells}</div>
 <div class="legend">${Object.entries(CAT).map(([k,v])=>`<span><i class="c-${k}"></i>${v}</span>`).join('')}</div></div>
-<div class="card dayd"><b>${fmt(st.day,{weekday:'long',month:'long',day:'numeric'})}</b>${it.length?it.map(x=>`<div class="ditem"><i class="c-${x.c}"></i><div><span>${x.t}</span>${x.x?`<small>${x.x}</small>`:''}</div></div>`).join(''):'<p class="lead" style="margin:6px 0 0">Nothing scheduled.</p>'}</div>
+<div class="cfilt"><span>Show Upcoming</span><div class="cchips">${Object.entries(CAT).map(([k,v])=>`<button data-cf="${k}" aria-pressed="${st.cf===k}"><i class="c-${k}"></i>${CATP[k]}</button>`).join('')}</div></div>
+${st.cf?catList(st.cf):`<div class="card dayd"><b>${fmt(st.day,{weekday:'long',month:'long',day:'numeric'})}</b>${it.length?it.map(x=>`<div class="ditem"><i class="c-${x.c}"></i><div><span>${x.t}</span>${x.x?`<small>${x.x}</small>`:''}</div></div>`).join(''):'<p class="lead" style="margin:6px 0 0">Nothing scheduled.</p>'}</div>`}
 <p class="lead" style="font-size:13px;margin:0">$$ = additional cost</p>`}
+const CATP={game:'Games',po:'Playoffs',ev:'Events',fb:'Football Practices',ch:'Cheer Practices'};
+function catList(c){const t=iso(TODAY);const all=[];const [y0,m0]=CAL_MONTHS[0].split('-').map(Number);const [y1,m1]=CAL_MONTHS[CAL_MONTHS.length-1].split('-').map(Number);
+ for(let d=new Date(y0,m0-1,1);d<=new Date(y1,m1,0);d.setDate(d.getDate()+1)){const ds=iso(d);dayItems(ds).filter(x=>x.c===c).forEach(x=>all.push({ds,...x}))}
+ const up=all.filter(x=>x.ds>=t);const lim=st.cfall?up.length:10;
+ const row=x=>`<button class="clrow" data-day="${x.ds}"><span class="d">${fmt(x.ds,{month:'short',day:'numeric'})}<small>${fmt(x.ds,{weekday:'short'})}</small></span><span><b>${x.t}</b>${x.x?`<small>${x.x}</small>`:''}</span></button>`;
+ return `<div class="card dayd"><b>Upcoming ${CATP[c]}</b>${up.length?`<div class="clist2">${up.slice(0,lim).map(row).join('')}</div>${up.length>lim?`<button class="btn ghost sm" data-cfmore style="margin-top:10px">Show All ${up.length}</button>`:''}`:`<p class="lead" style="margin:6px 0 0">No upcoming ${CATP[c].toLowerCase()} this season.</p>`}</div>`}
 function pracView(){const t=iso(TODAY);const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
  const days=a=>a.length>2&&a.every((d,i)=>!i||d===a[i-1]+1)?dn[a[0]]+'–'+dn[a[a.length-1]]:a.map(d=>dn[d]).join(', ');
  return ['Football','Cheer'].map(sp=>`<h3 class="sec">${sp} Practice</h3><div class="card">${PRACTICE.filter(p=>p[0]===sp).map(([_,f,to,d,tm,wh,note])=>`<div class="phase${t>=f&&t<=to?' now':''}"><div class="ph1"><b>${fmt(f,{month:'short',day:'numeric'})} – ${fmt(to,{month:'short',day:'numeric'})}</b>${t>=f&&t<=to?'<span class="tag gold">This Week</span>':''}</div><div class="ph2"><span>${days(d)}</span><span>${tm}</span>${wh?`<span>${wh}</span>`:''}</div>${note?`<small>${note}</small>`:''}</div>`).join('')}</div>`).join('')}
@@ -404,7 +411,7 @@ function render(){if(!V[route])route='home';
  const m=document.getElementById('main');m.className=home?'home':'inner';m.innerHTML=gated?V.gate():V[route]();}
 addEventListener('hashchange',()=>{route=location.hash.slice(1);st.cartopen=false;if(route==='admin'||route==='home')loadAdmin();render();scrollTo(0,0)});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if('sponsor' in d){st.ctopic='Sponsorship & Fundraising';st.sent=false;location.hash='#contact';return}else if('mc' in d){st.mc=d.mc}else if('role' in d){st.role=d.role}else if('cv' in d){st.cv=d.cv}else if('ch' in d){st.ch=d.ch}else if('lfo' in d){st.lfo=d.lfo==='1'}else if('hide' in d){LF[d.hide].hid=!LF[d.hide].hid}else if('la' in d){st.la=null}else if('sv' in d){st.sv=d.sv}else if('mon' in d){st.mon=+d.mon;st.day=null}else if('day' in d){st.day=d.day}else if('div' in d){st.div=d.div}else if('add' in d){st.cart[d.add]=(st.cart[d.add]||0)+1;st.paid=false}
+ if('sponsor' in d){st.ctopic='Sponsorship & Fundraising';st.sent=false;location.hash='#contact';return}else if('mc' in d){st.mc=d.mc}else if('role' in d){st.role=d.role}else if('cv' in d){st.cv=d.cv}else if('ch' in d){st.ch=d.ch}else if('lfo' in d){st.lfo=d.lfo==='1'}else if('hide' in d){LF[d.hide].hid=!LF[d.hide].hid}else if('la' in d){st.la=null}else if('sv' in d){st.sv=d.sv}else if('mon' in d){st.mon=+d.mon;st.day=null}else if('day' in d){st.day=d.day;st.cf=null;const mi=CAL_MONTHS.indexOf(d.day.slice(0,7));if(mi>=0)st.mon=mi}else if('cf' in d){st.cf=st.cf===d.cf?null:d.cf;st.cfall=false}else if('cfmore' in d){st.cfall=true}else if('div' in d){st.div=d.div}else if('add' in d){st.cart[d.add]=(st.cart[d.add]||0)+1;st.paid=false}
  else if('clear' in d){st.cart={};st.paid=false}else if('cartgo' in d){st.cartopen=true}else if('cartclose' in d){st.cartopen=false}else if('dec' in d){const k=d.dec;st.cart[k]=(st.cart[k]||0)-1;if(st.cart[k]<=0)delete st.cart[k];st.paid=false}else if('pay' in d){
   if(!CHECKOUT_URL){st.paid=true}else{const cart={};Object.entries(st.cart).forEach(([i,q])=>cart[STORE[i][0]]=q);st.paid='busy';render();
    fetch(CHECKOUT_URL+'?cart='+encodeURIComponent(JSON.stringify(cart))).then(r=>r.json()).then(j=>{if(j&&j.url){location.href=j.url}else throw 0}).catch(()=>{st.paid='err';render()});return}}else return;render()});
