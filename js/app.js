@@ -62,7 +62,7 @@ const MERCH_ITEMS=[
 ['Hats','Monsters Hat','Neutral/Black Snapback',30,'One size',MI+'img_2876_b5a79ea53d13398f33399f0acf598b40.jpg']];
 // Contact form delivery: Apps Script web app deployed under the Monsters Gmail (see apps-script/contact.gs). Empty = not connected yet.
 // Square checkout: Apps Script web app (apps-script/square-checkout.gs). Empty until deployed.
-const CHECKOUT_URL='';
+const CHECKOUT_URL='https://script.google.com/macros/s/AKfycbzxWn-wLMe2DpV9rInKzDB02IucDqxthhNXQBw-mHjgU-625O003s9W7x17HxuB1AKUQw/exec';
 const CONTACT_URL='https://script.google.com/macros/s/AKfycbyTBv5HTc-PPa32LAN7ZkOAprmhFH483wx-I5eoIuki6eZYq4UCOYF48GvnvTWz8Qs7/exec';
 const CONTACT_TOPICS=['General','Registration','Payments & Refunds','Volunteering','Uniforms & Equipment','NSID Docs','Sponsorship & Fundraising','Coaching Interest','Feedback','Concern'];
 const szTitle=x=>x.replace(/\b(YOUTH|ADULT|ONE SIZE)\b/g,w=>w[0]+w.slice(1).toLowerCase());
