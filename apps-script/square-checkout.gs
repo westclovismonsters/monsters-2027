@@ -17,7 +17,7 @@ var PRICES = { // cents
   'Monsters After Dark': 1000,
   'Fresno State Tailgate': 2000,
   'Super Fan Season Pass': 2500,
-  'Banquet Ticket': 500
+  'Banquet Ticket': 100 // TEST price; set back to 500
 };
 var RETURN_URL = 'https://westclovismonsters.github.io/monsters-2027/?paid=1#store';
 
