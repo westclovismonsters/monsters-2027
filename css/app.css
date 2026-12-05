@@ -167,7 +167,7 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 .gml{display:flex;flex-direction:column;margin-top:8px}.gml a{color:var(--ink);text-decoration:none;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
 .seg4{grid-template-columns:repeat(2,minmax(0,1fr))}.seg4 button{font-size:13px;padding:9px 4px}@media(min-width:520px){.seg4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* Merch store */
-.shipnote{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}.shipnote svg{color:var(--gold);flex:none}
+.shipnote{display:flex;gap:8px;align-items:flex-start;line-height:1.45;font-size:13px;color:var(--mute)}.shipnote svg{color:var(--gold);flex:none;margin-top:1px}
 .shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(min-width:640px){.shop{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .prod{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none}
