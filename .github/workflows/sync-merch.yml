@@ -1,0 +1,29 @@
+name: Sync merch from Keyla Creates
+on:
+  schedule:
+    - cron: '0 13 * * *'   # daily, 5 AM Pacific (6 AM during daylight time)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/sync-merch.mjs', '.github/workflows/sync-merch.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/sync-merch.mjs
+      - name: Commit if changed and rebuild the site
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git add data/merch.json
+          if git diff --cached --quiet; then echo "No merch changes."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync merch from Keyla Creates form"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages rebuild request failed; it will rebuild on the next push."

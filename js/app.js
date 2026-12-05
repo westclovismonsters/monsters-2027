@@ -1,7 +1,7 @@
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LOGO='assets/logo.png';
-const NAV=[['home','Home'],['register','Registration'],['nsid','NSID Docs'],['rosters','Rosters'],['schedule','Schedule'],['uniforms','Uniform Fittings'],['combine','Combine Scores'],['attendance','Attendance'],['volunteer','Volunteers & Snacks'],['store','Tickets & Passes'],['chats','Chats'],['merch','Merch'],['contact','Contact']];
+const NAV=[['home','Home'],['register','Registration'],['nsid','NSID Docs'],['rosters','Rosters'],['schedule','Schedule'],['uniforms','Uniform Fittings'],['combine','Combine Scores'],['volunteer','Volunteers & Snacks'],['store','Tickets & Passes'],['chats','Chats'],['merch','Merch'],['contact','Contact']];
 const IC={home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
 register:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
 store:'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
@@ -20,8 +20,8 @@ lf:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
 contact:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
 back:'<path d="M15 5l-7 7 7 7"/>'};
 const ico=(k,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
-const TILES=[['register','Registration'],['nsid','NSID Docs'],['rosters','Rosters'],['schedule','Schedule'],['uniforms','Uniform Fittings'],['combine','Combine Scores'],['attendance','Attendance'],['volunteer','Volunteers & Snacks'],['store','Tickets & Passes'],['chats','Chats'],['merch','Merch'],['contact','Contact']];
-const TABS=[['home','Home'],['schedule','Schedule'],['rosters','Rosters'],['attendance','Attendance'],['chats','Chats']];
+const TILES=[['register','Registration'],['nsid','NSID Docs'],['rosters','Rosters'],['schedule','Schedule'],['uniforms','Uniform Fittings'],['combine','Combine Scores'],['volunteer','Volunteers & Snacks'],['store','Tickets & Passes'],['chats','Chats'],['merch','Merch'],['contact','Contact']];
+const TABS=[['home','Home'],['schedule','Schedule'],['rosters','Rosters'],['chats','Chats']];
 // 2026 season data (from the 2026 Season At-A-Glance and sign-up sites), used for testing.
 const ATTEND='https://script.google.com/macros/s/AKfycbztBKXQSnrEXbaYlD-5bPOkwzhYEi8AOVi9GFuZag6vGp-_HbhKeTAQO0lU3S7mVyKO/exec';
 const ATTEND_BACKUP='https://westclovismonsters.github.io/Attendance/attendance.html';
@@ -60,6 +60,12 @@ const MERCH_ITEMS=[
 // Contact form delivery: Apps Script web app deployed under the Monsters Gmail (see apps-script/contact.gs). Empty = not connected yet.
 const CONTACT_URL='';
 const CONTACT_TOPICS=['General','Registration','Payments & Refunds','Volunteering','Uniforms & Equipment','NSID Docs','Sponsorship & Fundraising','Coaching Interest','Feedback','Concern'];
+const szTitle=x=>x.replace(/\b(YOUTH|ADULT|ONE SIZE)\b/g,w=>w[0]+w.slice(1).toLowerCase());
+let MERCH_CATS=['All','Fall Wear','Apparel','Hats'];
+// Daily-synced copy of Keyla's form (tools/sync-merch.mjs). Falls back to the list above if missing.
+fetch('data/merch.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.items)||d.items.length<5)return;
+ MERCH_ITEMS.length=0;d.items.forEach(x=>MERCH_ITEMS.push([x.cat,x.name,x.desc,x.price,x.sizes.length?szTitle(x.sizes[0])+(x.sizes.length>1?'–'+szTitle(x.sizes[x.sizes.length-1]):''):'One size',x.img,x.sizes.length>0||x.varies]));
+ if(Array.isArray(d.categories))MERCH_CATS=['All',...d.categories];if(route==='merch')render()}).catch(()=>{});
 const MERCH='https://pci.jotform.com/form/262045909806159';
 const SIGNUPS='https://westclovismonsters.github.io/signups-2026/Signup/signup.html';
 const COMBINE='https://monsters-combine-2026.vercel.app';
@@ -216,12 +222,12 @@ ${NSID_DOCS.map((t,di)=>{const f=k.files[di];return `<div class="doc"><div class
 </div>`).join('')}
 <p class="lead" style="margin:0;font-size:14px">Tip: snap a clear photo of each page, or upload a PDF.</p>`},
 attendance(){return `<div><h2>Attendance</h2><p class="lead">Take practice and game attendance.</p></div><div class="card" style="display:flex;flex-direction:column;gap:10px"><a class="btn" href="${ATTEND}" target="_blank" rel="noopener">Open attendance</a><a class="btn ghost" href="${ATTEND_BACKUP}" target="_blank" rel="noopener">Backup link</a><p class="lead" style="margin:0">Use the backup link only if the main one won't load.</p></div>`},
-merch(){const cats=['All','Fall Wear','Apparel','Hats'];const list=MERCH_ITEMS.filter(x=>st.mc==='All'||x[0]===st.mc);
+merch(){const cats=MERCH_CATS;const list=MERCH_ITEMS.filter(x=>st.mc==='All'||x[0]===st.mc);
  return `<div><h2>Merch</h2><p class="lead">Our preferred merch partner is Keyla Creates. A portion of all sales is donated and reinvested back into the program.</p></div>
 <div class="socials" style="margin:0"><a href="https://www.instagram.com/keyla.creates/" target="_blank" rel="noopener"><span class="si">${ico('ig',22)}</span><span><small>Instagram</small><b>@keyla.creates</b></span></a><a href="mailto:pasillas.keyla@gmail.com?subject=Monsters%20Merch%20Question"><span class="si">${ico('contact',22)}</span><span><small>Email</small><b>Contact Keyla Creates</b></span></a></div>
 <div class="shipnote">${ico('merch',18)}<span>During the regular season, orders are delivered at practice about one week after you place your order. Ordering outside the season? Please coordinate pickup directly with Keyla Creates.</span></div>
 <div class="chips">${cats.map(c=>`<button data-mc="${c}" aria-pressed="${st.mc===c}">${c}</button>`).join('')}</div>
-<div class="shop">${list.map(([c,n,d,p,sz,img])=>`<a class="prod" href="${MERCH}" target="_blank" rel="noopener"><span class="pimg"><img src="${img}" alt="${n}, ${d}" loading="lazy" onerror="this.onerror=null;this.src='assets/logo.png';this.className='ph'"></span><span class="pi"><b>${n}</b><small>${d}</small><span class="pp">${c==='Hats'?'':'From '}$${p}</span><small class="sz">${sz}</small></span><span class="btn sm">Order</span></a>`).join('')}</div>
+<div class="shop">${list.map(([c,n,d,p,sz,img,from])=>`<a class="prod" href="${MERCH}" target="_blank" rel="noopener"><span class="pimg"><img src="${img}" alt="${n}, ${d}" loading="lazy" onerror="this.onerror=null;this.src='assets/logo.png';this.className='ph'"></span><span class="pi"><b>${n}</b><small>${d}</small><span class="pp">${(from??c!=='Hats')?'From ':''}$${p}</span><small class="sz">${sz}</small></span><span class="btn sm">Order</span></a>`).join('')}</div>
 <p class="lead" style="margin:0;font-size:13px">Ordering opens Keyla's order form, where you pick sizes and pay.</p>`},
 contact(){return `<div><h2>Contact Us</h2><p class="lead">Questions, concerns, or feedback? We'd love to hear from you. Every message goes straight to the West Clovis Monsters board, and we'll get back to you within 24 to 48 hours.</p></div><div class="two"><div class="card">${st.sent==='ok'?`<div class="ok"><b>Thanks!</b> Your message is on its way to the West Clovis Monsters board. Expect a reply within 24 to 48 hours.</div>`:st.sent==='err'?`<div class="ok" style="background:#3a0d10;color:#ff8f8f"><b>Something went wrong.</b> Your message didn't send. Please try again in a minute, or reach out in the Parent Huddle GroupMe.</div>`:st.sent?`<div class="ok"><b>Thanks!</b> This form isn't connected to the board inbox yet, so your message wasn't sent. For now, please reach out in the Parent Huddle GroupMe.</div>`:`<form id="cf" class="form cform"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Phone Number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(559) 555-0123" required></label><label>About<select name="topic">${CONTACT_TOPICS.map(t=>`<option>${t}</option>`).join('')}</select></label><input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 <label class="full">Athlete Name(s)<input name="athlete" required></label>
