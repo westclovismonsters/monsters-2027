@@ -82,7 +82,7 @@ const SPONSOR_PKGS=[['Community Sponsor','$250+',['Business name or logo on Mons
 const IMPACT_OPPS=[['Uniform Title Sponsor','$5,000'],['Cheer Gear Sponsor','$5,000'],['Scoreboard Sponsor','$4,000','Rabara Memorial'],['Helmet Safety Sponsor','$3,000'],['Gameday Sound Sponsor','$3,000']];
 const MERCH='https://pci.jotform.com/form/262045909806159';
 const SIGNUPS='https://westclovismonsters.github.io/signups-2026/Signup/signup.html';
-const COMBINE='https://monsters-combine-2026.vercel.app';
+const COMBINE='https://monsters-combine-2026.vercel.app/parent';
 const EVENTS=[
  ['2026-02-28','Early Registration Opens','Registration'],['2026-03-01','Registration Opens','Registration'],
  ['2026-06-06','Monsters Combine & Cheer Showcase','Event'],
