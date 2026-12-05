@@ -396,7 +396,7 @@ function render(){if(!V[route])route='home';
  const tb=document.getElementById('tabs');tb.hidden=!approved();
  tb.innerHTML=TABS.map(([id,n])=>id==='_slot'?`<span class="tabph" aria-hidden="true"><i></i><span>${n}</span></span>`:`<a href="#${id}" ${id===route?'aria-current="page"':''}>${ico(id,22)}<span>${n}</span></a>`).join('');
  const m=document.getElementById('main');m.className=home?'home':'inner';m.innerHTML=gated?V.gate():V[route]();}
-addEventListener('hashchange',()=>{route=location.hash.slice(1);st.cartopen=false;render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{route=location.hash.slice(1);st.cartopen=false;if(route==='admin'||route==='home')loadAdmin();render();scrollTo(0,0)});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if('sponsor' in d){st.ctopic='Sponsorship & Fundraising';st.sent=false;location.hash='#contact';return}else if('mc' in d){st.mc=d.mc}else if('role' in d){st.role=d.role}else if('cv' in d){st.cv=d.cv}else if('ch' in d){st.ch=d.ch}else if('lfo' in d){st.lfo=d.lfo==='1'}else if('hide' in d){LF[d.hide].hid=!LF[d.hide].hid}else if('la' in d){st.la=null}else if('sv' in d){st.sv=d.sv}else if('mon' in d){st.mon=+d.mon;st.day=null}else if('day' in d){st.day=d.day}else if('div' in d){st.div=d.div}else if('add' in d){st.cart[d.add]=(st.cart[d.add]||0)+1;st.paid=false}
  else if('clear' in d){st.cart={};st.paid=false}else if('cartgo' in d){st.cartopen=true}else if('cartclose' in d){st.cartopen=false}else if('dec' in d){const k=d.dec;st.cart[k]=(st.cart[k]||0)-1;if(st.cart[k]<=0)delete st.cart[k];st.paid=false}else if('pay' in d){
