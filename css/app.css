@@ -198,3 +198,4 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 .pkg ul{margin:0;padding-left:18px;color:var(--mute);font-size:13.5px;line-height:1.55}.pkgn{margin:0 0 8px;color:var(--mute);font-size:13.5px;line-height:1.5}
 .pkg ul.opps{list-style:none;padding:0}.opps li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);color:var(--ink)}.opps b{font-weight:600}.opps em{font-style:normal;color:#FBA504;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 @media(min-width:640px){.pkgs{grid-template-columns:1fr 1fr}}
+.spons.wide .slogo img{height:86px;width:86%}
