@@ -16,6 +16,7 @@ merch:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
 attendance:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
 ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',
 fb:'<path d="M15.5 3.5h-2.5a4 4 0 0 0-4 4v3H6.5v3.5H9v7h3.5v-7H15l.5-3.5h-3V8a1 1 0 0 1 1-1h2z"/>',
+lf:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
 contact:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
 back:'<path d="M15 5l-7 7 7 7"/>'};
 const ico=(k,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
@@ -27,6 +28,7 @@ const ATTEND_BACKUP='https://westclovismonsters.github.io/Attendance/attendance.
 const NSID_DOCS=['Birth Certificate','School Report Card','Sports Physical','Insurance Card','Headshot'];
 const NSID_HINT={0:'Must be a photo or scan of the original. Make sure all 4 corners of the document are in the frame.',1:'Must be from 2025-2026 School Year. Needs to have the school year, child name, and child grade visible.',2:'Must be valid through Dec 1, 2026.',4:'Must be on a plain background. No hats or sunglasses. Must include full shoulders, and have a shirt on.'};
 const NSID_KIDS=[{name:'Jordan Sample',team:'Junior · Football',files:{}},{name:'Ava Sample',team:'Peewee · Cheer',files:{}}];
+const MERCH='https://pci.jotform.com/form/262045909806159';
 const SIGNUPS='https://westclovismonsters.github.io/signups-2026/Signup/signup.html';
 const COMBINE='https://monsters-combine-2026.vercel.app';
 const EVENTS=[
@@ -105,7 +107,17 @@ const STORE=[['Volunteer Buy-Out',50,'Per volunteer spot','#9b0008'],['Monsters 
 const REG_UNUSED=[['Senior football','Season registration','Opens Feb 28'],['Junior football','Season registration','Opens Feb 28'],['Peewee football','Season registration','Opens Feb 28'],['Cheer','All squads','Opens Feb 28'],['Combine','Sat, Jun 6 · Combine & Cheer Showcase','Separate sign-up'],['Cheer Clinic','Sat, Aug 1 · 10a–12p · Central High','Separate sign-up'],['Cheer Competition','Sat, Nov 21','Separate sign-up']];
 const REG_URL='https://app.teamlinkt.com/register/find/westclovismonsters';
 const CHATS=[['Parent Huddle','https://groupme.com/join_group/113524042/63CVRsBS'],['Senior Team Chat','https://groupme.com/join_group/113524179/HZr86arN'],['Junior Team Chat','https://groupme.com/join_group/113524174/6lGpZzlI'],['Peewee Team Chat','https://groupme.com/join_group/113524144/GisNWqxv'],['Cheer Team Chat','https://groupme.com/join_group/113524098/wCUEQkrU']];
-const st={sv:'cal',mon:null,day:null,div:'Senior',cart:{},sent:false,paid:false};
+// Native chat spaces: sample data only until sign-in and a backend exist.
+const CH_LEVELS=['Parent Huddle','Senior','Junior','Peewee','Cheer'];
+const CH_POSTERS={'Parent Huddle':'Board only','Senior':'Board and Senior head coach','Junior':'Board and Junior head coach','Peewee':'Board and Peewee head coach','Cheer':'Board and Cheer head coach'};
+const ANN={'Parent Huddle':[{by:'Monsters Board',ago:'2h',t:'Picture day is Tuesday at practice. Athletes wear full uniform, no cleats on the turf.'},{by:'Monsters Board',ago:'Mon',t:'Volunteer spots for the Sep 19 home game are open. Check Volunteers & Snacks.'}],
+ 'Senior':[{by:'Senior Head Coach',ago:'5h',t:'All black uniforms Saturday. Arrival 10:30 AM for weigh-ins.'}],
+ 'Junior':[{by:'Junior Head Coach',ago:'1d',t:'Bring water and a light jacket. Practice runs until 8 PM.'}],
+ 'Peewee':[{by:'Peewee Head Coach',ago:'1d',t:'Great hustle this week, Peewee! Mouthguards required at every practice.'}],
+ 'Cheer':[{by:'Cheer Head Coach',ago:'3h',t:'Bows and white shoes for Saturday. Arrive 30 minutes before kickoff.'}]};
+const LF=[{k:'Found',t:'Black Nike hoodie, youth M',w:'Lincoln Elementary, Tue practice',ago:'1d',hid:false},{k:'Lost',t:'Purple water bottle with name tag',w:'Valley Oak, Sep 12 game',ago:'3d',hid:false},{k:'Found',t:'Car keys with a Monsters keychain',w:'Snack bar, Sep 12',ago:'3d',hid:false}];
+const ALBUMS=[{t:'vs Clovis Stampede',d:'2026-09-19',n:0},{t:'vs Clovis Sharks',d:'2026-09-12',n:24},{t:'@ Madtown Mayans',d:'2026-08-29',n:31},{t:'GODYFL League Carnival',d:'2026-08-22',n:18}];
+const st={cv:'ann',ch:'Parent Huddle',role:'parent',lfo:false,la:null,mon:null,day:null,div:'Senior',cart:{},sent:false,paid:false};
 let route=(location.hash||'#home').slice(1);
 const tagc=k=>k==='Home game'?'red':k==='Away game'||k==='Playoffs'?'gold':'';
 
@@ -147,7 +159,23 @@ ${sv==='cal'?calView():sv==='prac'?pracView():gamesView()}`},
 rosters(){const r=ROSTERS[st.div];const cheer=st.div==='Cheer';return `<div><h2>Rosters</h2></div><div class="tabs">${Object.keys(ROSTERS).map(d=>`<button data-div="${d}" aria-pressed="${st.div===d}">${d}</button>`).join('')}</div><p class="lead" style="margin:0">2026 ${st.div}${cheer?'':' team'} · ${GRADES[st.div]} · ${r.length} ${cheer?'cheerleaders':'players'}</p><div class="card scroll" style="padding:8px 12px"><table class="roster"><thead><tr>${cheer?'':'<th>#</th>'}<th>First</th><th>Last</th><th>Grade</th></tr></thead><tbody>${r.map(([n,f,l,g])=>`<tr>${cheer?'':`<td class="n">${esc(n)}</td>`}<td>${esc(f)}</td><td>${esc(l)}</td><td>${esc(g)}</td></tr>`).join('')}</tbody></table></div>`},
 combine(){return `<div class="embedhead"><div><h2>Combine Scores</h2><p class="lead">Results, records and the leaderboard from Combine day.</p></div><a class="btn ghost" href="${COMBINE}" target="_blank" rel="noopener">Open full screen</a></div><iframe class="embed" src="${COMBINE}" title="Monsters Combine" loading="lazy"></iframe>`},
 uniforms(){return `<div><h2>Uniform Fittings</h2><p class="lead">Fitting times open before fitting day.</p></div><div class="card"><h3>Not Open Yet</h3><p class="lead">We'll post fitting day details in the Parent Huddle and here when sign-ups open.</p></div>`},
-chats(){return `<div><h2>Chats</h2><p class="lead">Our chats live on GroupMe. Tap to open the app.</p></div><div class="grid">${CHATS.map(([t,u])=>`<div class="card" style="display:flex;flex-direction:column;gap:8px"><h3>${t}</h3>${u?`<a class="btn" href="${u}" target="_blank" rel="noopener">Open in GroupMe</a>`:`<button class="btn ghost" disabled>Link coming</button>`}</div>`).join('')}</div>`},
+chats(){const board=st.role==='board';const cv=st.cv;
+ const top=`<div><h2>Chats</h2><p class="lead">Announcements, lost and found, game photos and late or absent notes, all in one spot.</p></div>
+<div class="demo">Preview with sample posts. Nothing is sent or saved yet. <span class="rolesw">Preview as <button data-role="parent" aria-pressed="${!board}">Parent</button><button data-role="board" aria-pressed="${board}">Board</button></span></div>
+<div class="seg seg4">${[['ann','Announcements'],['lf','Lost & Found'],['ph','Photos'],['la','Late / Absent']].map(([k,n])=>`<button data-cv="${k}" aria-pressed="${cv===k}">${n}</button>`).join('')}</div>`;
+ let body='';
+ if(cv==='ann'){const posts=ANN[st.ch];body=`<div class="chips">${CH_LEVELS.map(c=>`<button data-ch="${c}" aria-pressed="${st.ch===c}">${c}</button>`).join('')}</div>
+<p class="lead" style="margin:0;font-size:13px">📣 Announcement only · Posts from ${CH_POSTERS[st.ch]}</p>
+${board?`<form class="card compose" data-f="ann"><textarea rows="2" placeholder="Post to ${st.ch}" required></textarea><div class="row" style="justify-content:space-between;align-items:center"><span class="lead" style="margin:0;font-size:12px">Sends a notification to everyone in ${st.ch}</span><button class="btn sm">Post</button></div></form>`:''}
+<div class="feed2">${posts.map(p=>`<div class="card post"><div class="ph"><span class="av sm">${p.by.split(' ').map(w=>w[0]).join('').slice(0,2)}</span><div><b>${p.by}</b><small>${p.ago}</small></div></div><p>${p.t}</p></div>`).join('')}</div>`}
+ else if(cv==='lf'){const items=LF.filter(x=>board||!x.hid);body=`<p class="lead" style="margin:0;font-size:13px">Anyone can post lost or found items. The board moderates this board.</p>
+${st.lfo?`<form class="card form1" data-f="lf"><div class="seg2"><label><input type="radio" name="k" value="Lost" checked> Lost</label><label><input type="radio" name="k" value="Found"> Found</label></div><label>What Is It?<input name="t" required></label><label>Where and When?<input name="w" required></label><label>Photo<input type="file" accept="image/*"></label><div class="row"><button class="btn">Post Item</button><button type="button" class="btn ghost" data-lfo="0">Cancel</button></div></form>`:`<button class="btn" data-lfo="1">Post an Item</button>`}
+<div class="feed2">${items.map((x,i)=>`<div class="card lf${x.hid?' hid':''}"><span class="lfimg">${ico('lf',26)}</span><div><span class="tag ${x.k==='Lost'?'red':'appr'}">${x.k}</span><b>${x.t}</b><small>${x.w} · ${x.ago}</small>${x.hid?'<small style="color:#ff8f8f">Hidden from parents</small>':''}</div>${board?`<button class="btn ghost sm" data-hide="${LF.indexOf(x)}">${x.hid?'Show':'Hide'}</button>`:''}</div>`).join('')}</div>`}
+ else if(cv==='ph'){body=`<p class="lead" style="margin:0;font-size:13px">One album per game or event. Photos only, no comments.</p>
+<div class="albums">${ALBUMS.map((al,i)=>`<div class="card album"><div class="thumbs">${[0,1,2,3].map(j=>`<span class="${j<al.n?'':'e'}"></span>`).join('')}</div><b>${al.t}</b><small>${fmt(al.d,{month:'short',day:'numeric'})} · ${al.n} photo${al.n===1?'':'s'}</small><label class="btn ghost sm">Add Photos<input type="file" accept="image/*" multiple data-album="${i}" hidden></label></div>`).join('')}</div>`}
+ else {body=st.la?`<div class="card"><div class="ok"><b>Sent to the ${st.la} coaches.</b> (Preview only, nothing was actually sent.)</div><button class="btn ghost" data-la="" style="margin-top:12px">Send Another</button></div>`:`<p class="lead" style="margin:0;font-size:13px">Let coaches know if your athlete will be late or absent. Only that team's coaches and the board see it.</p>
+<form class="card form1" data-f="la"><label>Team<select name="lv">${CH_LEVELS.slice(1).map(l=>`<option>${l}</option>`).join('')}</select></label><label>Athlete Name<input required></label><label>Date<input type="date" required></label><div class="seg2"><label><input type="radio" name="s" value="Late" checked> Late</label><label><input type="radio" name="s" value="Absent"> Absent</label></div><label>Note (Optional)<input></label><div><button class="btn">Send to Coaches</button></div></form>`}
+ return top+body+`<details class="card gm"><summary>Still on GroupMe for Now</summary><div class="gml">${CHATS.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ›</a>`).join('')}</div></details>`},
 nsid(){return `<div><h2>NSID Docs</h2><p class="lead">The GODYFL requires all athletes, both football and cheer, to be registered and verified via National Sports ID. We will need the following documents in order to verify your athlete before July 19, 2026.</p></div>
 <div class="demo">Preview with sample kids. Nothing is uploaded or saved yet.</div>
 ${NSID_KIDS.map((k,ki)=>`<div class="card kid">
@@ -156,7 +184,7 @@ ${NSID_DOCS.map((t,di)=>{const f=k.files[di];return `<div class="doc"><div class
 </div>`).join('')}
 <p class="lead" style="margin:0;font-size:14px">Tip: snap a clear photo of each page, or upload a PDF.</p>`},
 attendance(){return `<div><h2>Attendance</h2><p class="lead">Take practice and game attendance.</p></div><div class="card" style="display:flex;flex-direction:column;gap:10px"><a class="btn" href="${ATTEND}" target="_blank" rel="noopener">Open attendance</a><a class="btn ghost" href="${ATTEND_BACKUP}" target="_blank" rel="noopener">Backup link</a><p class="lead" style="margin:0">Use the backup link only if the main one won't load.</p></div>`},
-merch(){return `<div><h2>Merch</h2><p class="lead">Monsters gear for players, cheer and fans.</p></div><div class="card"><h3>Link Coming</h3><p class="lead" style="margin:0">The Monsters merch shop will open from here.</p></div>`},
+merch(){return `<div class="embedhead"><div><h2>Merch</h2><p class="lead">Monsters gear for players, cheer and fans.</p></div><a class="btn ghost" href="${MERCH}" target="_blank" rel="noopener">Open Full Screen</a></div><iframe class="embed" src="${MERCH}" title="Monsters merch order form" loading="lazy" allow="payment"></iframe>`},
 contact(){return `<div><h2>Contact Us</h2><p class="lead">Questions, concerns, or feedback? We'd love to hear from you. Every message goes straight to the West Clovis Monsters board, and we'll get back to you within 24 to 48 hours.</p></div><div class="two"><div class="card">${st.sent?`<div class="ok"><b>Thanks!</b> This form isn't connected to the board inbox yet, so your message wasn't sent. For now, please reach out in the Parent Huddle GroupMe.</div>`:`<form id="cf" class="form cform"><label>Name<input autocomplete="name" required></label><label>Email<input type="email" autocomplete="email" required></label><label>Phone Number<input type="tel" autocomplete="tel" inputmode="tel" placeholder="(559) 555-0123" required></label><label>About<select><option>General</option><option>Registration</option><option>Volunteering</option><option>Senior</option><option>Junior</option><option>Peewee</option><option>Cheer</option><option>Feedback</option></select></label>
 <label class="full">Athlete Name(s)<input name="athlete" required></label>
 <label class="full">Message<textarea rows="4" required></textarea></label><div><button class="btn">Send Message</button></div></form>`}</div>
@@ -170,10 +198,13 @@ function render(){if(!V[route])route='home';const home=route==='home';
  const m=document.getElementById('main');m.className=home?'home':'inner';m.innerHTML=V[route]();}
 addEventListener('hashchange',()=>{route=location.hash.slice(1);render();scrollTo(0,0)});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if('sv' in d){st.sv=d.sv}else if('mon' in d){st.mon=+d.mon;st.day=null}else if('day' in d){st.day=d.day}else if('div' in d){st.div=d.div}else if('add' in d){st.cart[d.add]=(st.cart[d.add]||0)+1;st.paid=false}
+ if('role' in d){st.role=d.role}else if('cv' in d){st.cv=d.cv}else if('ch' in d){st.ch=d.ch}else if('lfo' in d){st.lfo=d.lfo==='1'}else if('hide' in d){LF[d.hide].hid=!LF[d.hide].hid}else if('la' in d){st.la=null}else if('sv' in d){st.sv=d.sv}else if('mon' in d){st.mon=+d.mon;st.day=null}else if('day' in d){st.day=d.day}else if('div' in d){st.div=d.div}else if('add' in d){st.cart[d.add]=(st.cart[d.add]||0)+1;st.paid=false}
  else if('clear' in d){st.cart={};st.paid=false}else if('pay' in d){st.paid=true}else return;render()});
-document.addEventListener('change',e=>{const i=e.target;if(i.dataset&&'kid' in i.dataset&&i.files[0]){NSID_KIDS[i.dataset.kid].files[i.dataset.doc]=i.files[0].name;render()}});
-document.addEventListener('submit',e=>{e.preventDefault();st.sent=true;render()});
+document.addEventListener('change',e=>{const i=e.target;if(i.dataset&&'album' in i.dataset&&i.files.length){ALBUMS[i.dataset.album].n+=i.files.length;render();return}if(i.dataset&&'kid' in i.dataset&&i.files[0]){NSID_KIDS[i.dataset.kid].files[i.dataset.doc]=i.files[0].name;render()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.f;
+ if(k==='ann'){ANN[st.ch].unshift({by:'Monsters Board',ago:'now',t:f.querySelector('textarea').value})}
+ else if(k==='lf'){LF.unshift({k:f.k.value,t:f.t.value,w:f.w.value,ago:'now',hid:false});st.lfo=false}
+ else if(k==='la'){st.la=f.lv.value}else{st.sent=true}render()});
 render();
 }
 
