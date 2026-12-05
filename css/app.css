@@ -177,3 +177,4 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 .pp{font:600 18px Oswald,sans-serif;color:var(--gold);margin-top:4px}
 .prod .btn{margin:6px 10px 10px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.tabph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#6b6b72;font-size:11px}.tabph i{width:22px;height:22px;border:1.5px dashed #6b6b72;border-radius:6px}

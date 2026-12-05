@@ -21,7 +21,7 @@ contact:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 
 back:'<path d="M15 5l-7 7 7 7"/>'};
 const ico=(k,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const TILES=[['register','Registration'],['nsid','NSID Docs'],['rosters','Rosters'],['schedule','Schedule'],['uniforms','Uniform Fittings'],['combine','Combine Scores'],['volunteer','Volunteers & Snacks'],['store','Tickets & Passes'],['chats','Chats'],['merch','Merch'],['contact','Contact']];
-const TABS=[['home','Home'],['schedule','Schedule'],['rosters','Rosters'],['chats','Chats']];
+const TABS=[['home','Home'],['schedule','Schedule'],['rosters','Rosters'],['_slot','Open Slot'],['chats','Chats']];
 // 2026 season data (from the 2026 Season At-A-Glance and sign-up sites), used for testing.
 const ATTEND='https://script.google.com/macros/s/AKfycbztBKXQSnrEXbaYlD-5bPOkwzhYEi8AOVi9GFuZag6vGp-_HbhKeTAQO0lU3S7mVyKO/exec';
 const ATTEND_BACKUP='https://westclovismonsters.github.io/Attendance/attendance.html';
@@ -238,7 +238,7 @@ function render(){if(!V[route])route='home';const home=route==='home';
  const title=(NAV.find(n=>n[0]===route)||['','Monsters'])[1];
  document.getElementById('bar').innerHTML=home?`<div class="brand"><img alt="Monsters" src="${LOGO}"><div><h1>West Clovis Monsters</h1><small>Youth Football &amp; Cheer</small></div></div>`
   :`<a class="backbtn" href="#home" aria-label="Back to home">${ico('back',24)}</a><h1 class="ptitle">${title}</h1>`;
- document.getElementById('tabs').innerHTML=TABS.map(([id,n])=>`<a href="#${id}" ${id===route?'aria-current="page"':''}>${ico(id,22)}<span>${n}</span></a>`).join('');
+ document.getElementById('tabs').innerHTML=TABS.map(([id,n])=>id==='_slot'?`<span class="tabph" aria-hidden="true"><i></i><span>${n}</span></span>`:`<a href="#${id}" ${id===route?'aria-current="page"':''}>${ico(id,22)}<span>${n}</span></a>`).join('');
  const m=document.getElementById('main');m.className=home?'home':'inner';m.innerHTML=V[route]();}
 addEventListener('hashchange',()=>{route=location.hash.slice(1);render();scrollTo(0,0)});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
