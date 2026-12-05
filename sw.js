@@ -1,6 +1,6 @@
 // Monsters 2027 service worker: caches the app shell so it opens fast and offline.
 // Bump VERSION whenever app files change so phones pick up the update.
-const VERSION = 'monsters-2027-v110';
+const VERSION = 'monsters-2027-v111';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'manifest.webmanifest',
   'assets/logo.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
