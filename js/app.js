@@ -219,6 +219,7 @@ attendance(){return `<div><h2>Attendance</h2><p class="lead">Take practice and g
 merch(){const cats=['All','Fall Wear','Apparel','Hats'];const list=MERCH_ITEMS.filter(x=>st.mc==='All'||x[0]===st.mc);
  return `<div><h2>Merch</h2><p class="lead">Our preferred merch partner is Keyla Creates. A portion of all sales is donated and reinvested back into the program.</p></div>
 <div class="socials" style="margin:0"><a href="https://www.instagram.com/keyla.creates/" target="_blank" rel="noopener"><span class="si">${ico('ig',22)}</span><span><small>Instagram</small><b>@keyla.creates</b></span></a></div>
+<a class="btn ghost" href="mailto:pasillas.keyla@gmail.com?subject=Monsters%20Merch%20Question" style="align-self:flex-start">Contact Keyla Creates</a>
 <div class="shipnote">${ico('merch',18)}<span>Orders are delivered at practice, about one week after you order.</span></div>
 <div class="chips">${cats.map(c=>`<button data-mc="${c}" aria-pressed="${st.mc===c}">${c}</button>`).join('')}</div>
 <div class="shop">${list.map(([c,n,d,p,sz,img])=>`<a class="prod" href="${MERCH}" target="_blank" rel="noopener"><span class="pimg"><img src="${img}" alt="${n}, ${d}" loading="lazy" onerror="this.onerror=null;this.src='assets/logo.png';this.className='ph'"></span><span class="pi"><b>${n}</b><small>${d}</small><span class="pp">${c==='Hats'?'':'From '}$${p}</span><small class="sz">${sz}</small></span><span class="btn sm">Order</span></a>`).join('')}</div>
