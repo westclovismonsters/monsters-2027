@@ -57,6 +57,9 @@ const MERCH_ITEMS=[
 ['Hats','Monsters Hat','Neutral/Black Snapback',25,'One size',MI+'img_2874_78c6213c4073cd33a45306d127fed130.jpg'],
 ['Hats','Monsters Puff Hat','White/Maroon Snapback',30,'One size',MI+'img_2879_783f3d697c92869f398eb08e8f3d52e6.jpg'],
 ['Hats','Monsters Hat','Neutral/Black Snapback',30,'One size',MI+'img_2876_b5a79ea53d13398f33399f0acf598b40.jpg']];
+// Contact form delivery: Apps Script web app deployed under the Monsters Gmail (see apps-script/contact.gs). Empty = not connected yet.
+const CONTACT_URL='';
+const CONTACT_TOPICS=['General','Registration','Payments & Refunds','Volunteering','Uniforms & Equipment','NSID Docs','Sponsorship & Fundraising','Coaching Interest','Feedback','Concern'];
 const MERCH='https://pci.jotform.com/form/262045909806159';
 const SIGNUPS='https://westclovismonsters.github.io/signups-2026/Signup/signup.html';
 const COMBINE='https://monsters-combine-2026.vercel.app';
@@ -220,9 +223,9 @@ merch(){const cats=['All','Fall Wear','Apparel','Hats'];const list=MERCH_ITEMS.f
 <div class="chips">${cats.map(c=>`<button data-mc="${c}" aria-pressed="${st.mc===c}">${c}</button>`).join('')}</div>
 <div class="shop">${list.map(([c,n,d,p,sz,img])=>`<a class="prod" href="${MERCH}" target="_blank" rel="noopener"><span class="pimg"><img src="${img}" alt="${n}, ${d}" loading="lazy" onerror="this.onerror=null;this.src='assets/logo.png';this.className='ph'"></span><span class="pi"><b>${n}</b><small>${d}</small><span class="pp">${c==='Hats'?'':'From '}$${p}</span><small class="sz">${sz}</small></span><span class="btn sm">Order</span></a>`).join('')}</div>
 <p class="lead" style="margin:0;font-size:13px">Ordering opens Keyla's order form, where you pick sizes and pay.</p>`},
-contact(){return `<div><h2>Contact Us</h2><p class="lead">Questions, concerns, or feedback? We'd love to hear from you. Every message goes straight to the West Clovis Monsters board, and we'll get back to you within 24 to 48 hours.</p></div><div class="two"><div class="card">${st.sent?`<div class="ok"><b>Thanks!</b> This form isn't connected to the board inbox yet, so your message wasn't sent. For now, please reach out in the Parent Huddle GroupMe.</div>`:`<form id="cf" class="form cform"><label>Name<input autocomplete="name" required></label><label>Email<input type="email" autocomplete="email" required></label><label>Phone Number<input type="tel" autocomplete="tel" inputmode="tel" placeholder="(559) 555-0123" required></label><label>About<select><option>General</option><option>Registration</option><option>Volunteering</option><option>Feedback</option></select></label>
+contact(){return `<div><h2>Contact Us</h2><p class="lead">Questions, concerns, or feedback? We'd love to hear from you. Every message goes straight to the West Clovis Monsters board, and we'll get back to you within 24 to 48 hours.</p></div><div class="two"><div class="card">${st.sent==='ok'?`<div class="ok"><b>Thanks!</b> Your message is on its way to the West Clovis Monsters board. Expect a reply within 24 to 48 hours.</div>`:st.sent==='err'?`<div class="ok" style="background:#3a0d10;color:#ff8f8f"><b>Something went wrong.</b> Your message didn't send. Please try again in a minute, or reach out in the Parent Huddle GroupMe.</div>`:st.sent?`<div class="ok"><b>Thanks!</b> This form isn't connected to the board inbox yet, so your message wasn't sent. For now, please reach out in the Parent Huddle GroupMe.</div>`:`<form id="cf" class="form cform"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Phone Number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(559) 555-0123" required></label><label>About<select name="topic">${CONTACT_TOPICS.map(t=>`<option>${t}</option>`).join('')}</select></label><input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 <label class="full">Athlete Name(s)<input name="athlete" required></label>
-<label class="full">Message<textarea rows="4" required></textarea></label><div><button class="btn">Send Message</button></div></form>`}</div>
+<label class="full">Message<textarea name="message" rows="4" required></textarea></label><div><button class="btn">Send Message</button></div></form>`}</div>
 <div class="card"><h3>Follow the Monsters</h3><p class="lead">Follow us and tag us in your Monsters content!</p><div class="socials"><a href="https://www.instagram.com/wcmonstersfootball/" target="_blank" rel="noopener"><span class="si">${ico('ig',22)}</span><span><small>Instagram</small><b>@wcmonstersfootball</b></span></a><a href="https://www.facebook.com/wcmonsters" target="_blank" rel="noopener"><span class="si">${ico('fb',22)}</span><span><small>Facebook</small><b>/wcmonsters</b></span></a></div></div></div>`}
 };
 function render(){if(!V[route])route='home';const home=route==='home';
@@ -239,7 +242,9 @@ document.addEventListener('change',e=>{const i=e.target;if(i.dataset&&'album' in
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.f;
  if(k==='ann'){ANN[st.ch].unshift({by:'Monsters Board',ago:'now',t:f.querySelector('textarea').value})}
  else if(k==='lf'){LF.unshift({k:f.k.value,t:f.t.value,w:f.w.value,ago:'now',hid:false});st.lfo=false}
- else if(k==='la'){st.la=f.lv.value}else{st.sent=true}render()});
+ else if(k==='la'){st.la=f.lv.value}else if(f.id==='cf'){if(!CONTACT_URL){st.sent=true;render();return}const b=f.querySelector('button.btn');b.disabled=true;b.textContent='Sending…';
+  fetch(CONTACT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(()=>{st.sent='ok'}).catch(()=>{st.sent='err'}).finally(render);return}
+ else{st.sent=true}render()});
 render();
 }
 

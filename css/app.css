@@ -176,3 +176,4 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 .pi{padding:10px 10px 4px;display:flex;flex-direction:column;gap:2px;flex:1}.pi b{font-size:14px;line-height:1.25}.pi small{color:var(--mute);font-size:12px}
 .pp{font:600 18px Oswald,sans-serif;color:var(--gold);margin-top:4px}
 .prod .btn{margin:6px 10px 10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
