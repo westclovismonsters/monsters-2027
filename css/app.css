@@ -178,3 +178,11 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 .prod .btn{margin:6px 10px 10px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .tabph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#6b6b72;font-size:11px}.tabph i{width:22px;height:22px;border:1.5px dashed #6b6b72;border-radius:6px}
+/* Sponsors */
+.spons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.spons.t2{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:640px){.spons{grid-template-columns:repeat(3,minmax(0,1fr))}.spons.t2{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.spon{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;text-align:center}
+.spons.t0 .spon{border-color:#6b5320}.spon b{font-size:13px;line-height:1.25}
+.slogo{width:100%;aspect-ratio:3/2;border-radius:10px;background:#f4f4f5;display:grid;place-items:center;overflow:hidden}.slogo img{max-width:80%;max-height:80%;object-fit:contain}
+.slogo span{font:600 22px Oswald,sans-serif;color:#9b9ba1}
+.spons.t2 .slogo{aspect-ratio:1}
