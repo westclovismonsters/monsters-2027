@@ -41,13 +41,13 @@ function doGet(e) {
         idempotency_key: Utilities.getUuid(),
         order: { location_id: props.getProperty('SQUARE_LOCATION'), line_items: lines },
         checkout_options: { redirect_url: RETURN_URL, ask_for_shipping_address: false },
-        pre_populated_data: {}
       })
     });
     var body = JSON.parse(res.getContentText());
     if (body.payment_link && body.payment_link.url) return json({ url: body.payment_link.url });
     console.error(res.getContentText());
-    return json({ error: 'square' });
+    var e0 = (body.errors && body.errors[0]) || {};
+    return json({ error: 'square', status: res.getResponseCode(), code: e0.code || '', detail: e0.detail || '' });
   } catch (err) {
     console.error(err);
     return json({ error: 'server' });
