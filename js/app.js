@@ -244,7 +244,7 @@ contact(){return `<div><h2>Contact Us</h2><p class="lead">Questions, concerns, o
 };
 function render(){if(!V[route])route='home';const home=route==='home';
  const title=(NAV.find(n=>n[0]===route)||['','Monsters'])[1];
- document.getElementById('bar').innerHTML=home?`<div class="brand"><img alt="Monsters" src="${LOGO}"><div><h1>West Clovis Monsters</h1><small>Youth Football &amp; Cheer 2026 Season</small></div></div>`
+ document.getElementById('bar').innerHTML=home?`<div class="brand"><img alt="Monsters" src="${LOGO}"><div><h1>West Clovis Monsters</h1><small>Youth Football &amp; Cheer</small></div></div>`
   :`<a class="backbtn" href="#home" aria-label="Back to home">${ico('back',24)}</a><div class="brand pbrand"><img alt="Monsters" src="${LOGO}"><div><h1 class="ptitle">${title}</h1><small class="psub">West Clovis Monsters</small></div></div>`;
  document.getElementById('tabs').innerHTML=TABS.map(([id,n])=>id==='_slot'?`<span class="tabph" aria-hidden="true"><i></i><span>${n}</span></span>`:`<a href="#${id}" ${id===route?'aria-current="page"':''}>${ico(id,22)}<span>${n}</span></a>`).join('');
  const m=document.getElementById('main');m.className=home?'home':'inner';m.innerHTML=V[route]();}
