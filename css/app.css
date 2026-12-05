@@ -206,3 +206,4 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 .evimg{display:block;border-radius:10px;overflow:hidden}.evimg img{display:block;width:100%;height:auto}
 .evinfo{list-style:none;margin:2px 0;padding:0;display:grid;gap:8px;font-size:14px;line-height:1.4}.evinfo li{display:flex;gap:10px;align-items:flex-start}
 .evinfo svg{width:18px;height:18px;flex:none;margin-top:1px;fill:none;stroke:#FBA504;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.evinfo a{color:var(--ink);text-decoration:underline;text-decoration-color:#FBA504;text-underline-offset:3px}
+.evimg img{aspect-ratio:2/1;object-fit:cover;object-position:top}
