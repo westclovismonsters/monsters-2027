@@ -164,8 +164,8 @@ const GAMEWEEK=(()=>{const t=iso(TODAY);return EVENTS.find(e=>LOGISTICS[e[0]]&&t
 const NEXT=TODAY>=CARD_FROM?EVENTS.find(e=>/game|Playoffs/i.test(e[2])&&new Date(e[0]+'T12:00:00')>=new Date(TODAY.toDateString())):null;
 // ---- Logins (Supabase). Only Registration is public; everything else needs an approved account. ----
 // The anon key is meant to be public: the database rules (supabase/schema.sql) decide what each login can see.
-const SUPABASE_URL='';
-const SUPABASE_ANON_KEY='';
+const SUPABASE_URL='https://cameasbrxqxujroqmlfl.supabase.co';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhbWVhc2JyeHF4dWpyb3FtbGZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MDExODMsImV4cCI6MjExMjA3NzE4M30.Ddxwp2uiiqVcIDC8bUF-q6L9zlsBt9Wm2Auv6iHDuX8';
 const PUBLIC_ROUTES=['register','account'];
 const sb=SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const A={ready:!sb,user:null,profile:null,mode:'in',msg:'',err:'',busy:false,recovery:false};
