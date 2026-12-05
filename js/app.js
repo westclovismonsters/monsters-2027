@@ -64,7 +64,7 @@ const szTitle=x=>x.replace(/\b(YOUTH|ADULT|ONE SIZE)\b/g,w=>w[0]+w.slice(1).toLo
 let MERCH_CATS=['All','Fall Wear','Apparel','Hats'];
 // Daily-synced copy of Keyla's form (tools/sync-merch.mjs). Falls back to the list above if missing.
 fetch('data/merch.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.items)||d.items.length<5)return;
- MERCH_ITEMS.length=0;d.items.forEach(x=>MERCH_ITEMS.push([x.cat,x.name,x.desc,x.price,x.sizes.length?szTitle(x.sizes[0])+(x.sizes.length>1?'–'+szTitle(x.sizes[x.sizes.length-1]):''):'One size',x.img,x.sizes.length>0||x.varies]));
+ MERCH_ITEMS.length=0;const tc=t=>t.replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());d.items.forEach(x=>MERCH_ITEMS.push([x.cat,tc(x.name),x.desc,x.price,x.sizes.length?szTitle(x.sizes[0])+(x.sizes.length>1?'–'+szTitle(x.sizes[x.sizes.length-1]):''):'One size',x.img,x.sizes.length>0||x.varies]));
  if(Array.isArray(d.categories))MERCH_CATS=['All',...d.categories];if(route==='merch')render()}).catch(()=>{});
 const MERCH='https://pci.jotform.com/form/262045909806159';
 const SIGNUPS='https://westclovismonsters.github.io/signups-2026/Signup/signup.html';

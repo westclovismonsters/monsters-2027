@@ -12,8 +12,8 @@ const dec = s => s.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(
 const strip = s => dec(s.replace(/<[^>]+>/g, ' '));
 
 // Category id -> name, from the category filter options.
-const cats = {};
-for (const m of html.matchAll(/value="(\d+)"\s*\/><span>([^<]+)<\/span>/g)) cats[m[1]] = dec(m[2]);
+const cats = new Map(); // keeps the form's category order
+for (const m of html.matchAll(/value="(\d+)"\s*\/><span>([^<]+)<\/span>/g)) cats.set(m[1], dec(m[2]));
 
 const parts = html.split('<span class="form-product-item ').slice(1);
 const items = [];
@@ -29,14 +29,14 @@ for (const raw of parts) {
   const sizes = [...p.matchAll(/\[item_1\]" value="([^"]+)"/g)].map(m => dec(m[1]));
   const childPrices = [...p.matchAll(/id="input_\d+_\d+_\d+_price" aria-hidden="true">([\d.]+)</g)].map(m => parseFloat(m[1]));
   const prices = childPrices.length ? childPrices : [base];
-  items.push({ cat: cats[catId] || 'Other', name: dec(name), desc, price: Math.min(...prices), varies: new Set(prices).size > 1, sizes, img });
+  items.push({ cat: cats.get(catId) || 'Other', name: dec(name), desc, price: Math.min(...prices), varies: new Set(prices).size > 1, sizes, img });
 }
 
 if (items.length < 5) {
   console.error(`Only found ${items.length} products; not updating (form layout may have changed).`);
   process.exit(1);
 }
-const order = Object.values(cats);
+const order = [...cats.values()];
 items.sort((a, b) => (order.indexOf(a.cat) + 1 || 99) - (order.indexOf(b.cat) + 1 || 99));
 const next = JSON.stringify({ source: FORM, categories: order.filter(c => items.some(i => i.cat === c)), items }, null, 1) + '\n';
 const prev = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
