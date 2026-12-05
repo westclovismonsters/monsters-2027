@@ -1,0 +1,166 @@
+items 26
+
+=== item 0
+<span class="form-product-item hover-product-item on_col1 show_image show_desc show_option sub_product new_ui" categories="2003" active-category="2003" pid="1026" aria-labelledby="label_43">
+<div data-wrapper-react="true" class="form-product-item-detail new_ui">
+<div class="p_col">
+<div class="p_checkbox"><input class="form-checkbox form-product-has-subproducts form-product-input" type="checkbox" id="input_43_1026" name="q43_apparel[][id]" data-inputname="q43_apparel[][id]" readonly="" aria-label="Select Product: Monsters Hoodie" data-is-default-required="false" data-is-default-selected="false" value="1026_expanded" />
+<div class="checked"></div>
+<div class="select_border"></div>
+</div>
+</div>
+<div class="p_image">
+<div class="image_area form-product-image-with-options">
+<div style="position:absolute;width:100%;height:100%"><img loading="lazy" alt="Monsters Hoodie. Gildan - Maroon" style="width:100%;height:100%;object-fit:cover" src="https://www.jotform.com/uploads/pasillaskeyla/form_files/monsters_1_a232fb870ee5575bc5b13856dd589809.png" /></div><button type="button" class="image_zoom" aria-label="View larger image: Monsters Hoodie"></button>
+</div>
+</div>
+<div for="input_43_1026" class="form-product-container"><span data-wrapper-react="true">
+<div class="title_description"><span class="form-product-name" id="product-name-input_43_1026">Monsters Hoodie</span><span class="form-product-description" id="product-name-description-input_43_1026"><span class="payment-jot-editor payment-jot-editor-view" id="payment-jot-editor-input_43_1026">
+<p style="margin:0" jot-element-type="paragraph"><span>Gildan - Maroon</span></p>
+</span></span></div><span class="form-product-details"><strong><span data-wrapper-react="true"><span class="sr-only">$32.00</span><span aria-hidden="true">$</span><span id="input_43_1026_price" aria-hidden="true">32.00</span></span></strong></span>
+</span>
+<table id="input_43_1026_subproducts" class="form-product-child-table product-table-overflow">
+<tbody>
+<tr>
+<th style="text-align:left"><span id="product-table-heading" class="form-sub-label payment-text">Size</span></th>
+<th style="text-align:left"><span id="product-table-heading" class="form-product-options-text form-sub-label payment-text">Quantity</span></th>
+<th style="text-align:right"><span id="product-table-heading" class="form-sub-label payment-text">Price</span></th>
+</tr>
+<tr>
+<th style="text-align:left"><span class="form-product-child-label" style="font-size:0.786em">YOUTH XS</span></th>
+<td style="text-align:center" data-title="Quantity"><span class="select_cont"><select class="form-dropdown  form-subproduct-quantity form-subproduct-option" name="q43_apparel[special_1026_0][item_0]" id="input_43_quantity_1026_0_0">
+<option value="0"></option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+</select></span></td>
+<td style="text-align:left"><span class="form-product-child-price form-product-child-label"><span data-wrapper-react="true"><span class="sr-only">$32.00</span><span aria-hidden="true">$</span><span id="input_43_1026_0_price" aria-hidden="true">32.00</span></span></span></td>
+<td><input type="hidden" name="q43_apparel[special_1026_0][item_1]" value="YOUTH XS" /><input type="checkbox" id="input_43_1026_0" style="display:none" name="q43_apparel[][id]" readonly="" checked="" value="1026_0" /></td>
+</tr>
+<tr>
+<th style="text-align:left"><span class="form-product-child-label" style="font-size:0.786em">YOUTH S</span></th>
+<td style="text-align:center" data-title="Quantity"><span class="select_cont"><select class="form-dropdown  form-subproduct-quantity form-subproduct-option" name="q43_apparel[special_1026_1][item_0]" id="input_43_quantity_1026_1_0">
+<option value="0"></option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+</select></span></td>
+<td style="text-align:left"><span class="form-product-child-price form-product-child-label"><span data-wrapper-react="true"><span class="sr-only">$32.00</span><span aria-hidden="true">$</span><span id="input_43_1026_1_price" aria-hidden="true">32.00</span></span></span></td>
+<td><input type="hidden" name="q43_apparel[special_1026_1][item_1]" value="YOUTH S" /><input type="checkbox" id="input_43_1026_1" style="display:none" name="q43_apparel[][id]" readonly="" checked="" value="1026_1" /></td>
+</tr>
+<tr>
+<th style="text-align:left"><span class="form-product-child-label" style="font-size:0.786em">YOUTH M</span></th>
+<td style="text-align:center" data-title="Quantity"><span class="select_cont"><select class="form-dropdown  form-subproduct-quantity form-subproduct-option" name="q43_apparel[special_1026_2][item_0]" id="input_43_quantity_1026_2_0">
+<option value="0"></option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+</select></span></td>
+<td style="text-align:left"><span class="form-product-child-price form-product-child-label"><span data-wrapper-react="true"><span class="sr-only">$32.00</span><span aria-hidden="true">$</span><span id="input_43_1026_2_price" aria-hidden="true">32.00</span></span></span></td>
+<td><input type="hidden" name="q43_apparel[special_1026_2][item_1]" value="YOUTH M" /><input type="checkbox" id="input_43_1026_2" style="display:none" name="q43_apparel[][id]" readonly="" checked="" value="1026_2" /></td>
+</tr>
+<tr>
+<th style="text-align:left"><span class="form-product-child-label" style="font-size:0.786em">YOUTH L</span></th>
+<td style="text-align:center" data-title="Quantity"><span class="select_cont"><select class="form-dropdown  form-subproduct-quantity form-subproduct-option" name="q43_apparel[special_1026_3][item_0]" id="input_43_quantity_1026_3_0">
+<option value="0"></option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+
+=== item 25
+<span class="form-product-item hover-product-item on_col2 show_image show_desc show_option new_ui" categories="2002" active-category="2002" pid="1024" aria-labelledby="label_43">
+<div data-wrapper-react="true" class="form-product-item-detail new_ui">
+<div class="p_col">
+<div class="p_checkbox"><input class="form-checkbox  form-product-input" type="checkbox" id="input_43_1024" name="q43_apparel[][id]" data-inputname="q43_apparel[][id]" readonly="" aria-label="Select Product: Monsters Hat" data-is-default-required="false" data-is-default-selected="false" value="1024" />
+<div class="checked"></div>
+<div class="select_border"></div>
+</div>
+</div>
+<div class="p_image">
+<div class="image_area form-product-image-with-options">
+<div style="position:absolute;width:100%;height:100%"><img loading="lazy" alt="Monsters Hat. Neutral/Black Snapback" style="width:100%;height:100%;object-fit:cover" src="https://www.jotform.com/uploads/pasillaskeyla/form_files/img_2876_b5a79ea53d13398f33399f0acf598b40.jpg" /></div><button type="button" class="image_zoom" aria-label="View larger image: Monsters Hat"></button>
+</div>
+</div>
+<div for="input_43_1024" class="form-product-container"><span data-wrapper-react="true">
+<div class="title_description"><span class="form-product-name" id="product-name-input_43_1024">Monsters Hat</span><span class="form-product-description" id="product-name-description-input_43_1024"><span class="payment-jot-editor payment-jot-editor-view" id="payment-jot-editor-input_43_1024">
+<p style="margin:0" jot-element-type="paragraph"><span>Neutral/Black Snapback</span></p>
+</span></span></div><span class="form-product-details"><strong><span data-wrapper-react="true"><span class="sr-only">$30.00</span><span aria-hidden="true">$</span><span id="input_43_1024_price" aria-hidden="true">30.00</span></span></strong></span>
+</span><span class="form-sub-label-container" style="vertical-align:top"><label class="form-sub-label" for="input_43_quantity_1024_0" style="min-height:13px">Quantity</label><span class="select_cont"><select class="form-dropdown" name="q43_apparel[special_1024][item_0]" id="input_43_quantity_1024_0" aria-label="Select Quantity">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+</select></span></span></div>
+<div class="focus_action_button_container" style="pointer-events:auto"><a class="btn-inline-product-delete" tabindex="0" role="button" aria-label="Delete Product"> </a><a class="btn-inline-product-settings" tabindex="0" role="button" aria-label="Product Settings"> </a></div>
+</div>
+</span>
+<div class="payment_footer new_ui ">
+<div class="total_area"><span class="form-payment-divider"></span>
+<div class="form-payment-subtotal form-payment-label">
+<div id="subtotal-text">Subtotal</div>
+<div class="form-payment-price"><span data-wrapper-react="true"><span class="sr-only">$0.00</span><span aria-hidden="true">$</span><span id="payment_subtotal" aria-hidden="true">0.00</span></span></div>
+</div>
+<div class="form-payment-tax form-payment-label">
+<div id="tax-text">Tax</div>
+<div class="form-payment-price"><span data-wrapper-react="true"><span class="sr-only">$0.00</span><span aria-hidden="true">$</span><span id="payment_tax" aria-hidden="true">0.00</span></span></div>
+</div>
+<div class="form-payment-total">
+<div id="total-text">Total</div>
+<div class="form-payment-price"><span data-wrapper-react="true"><span class="sr-only">$0.00</span><span aria-hidden="true">$</span><span id="payment_total" aria-hidden="true">0.00</span></span></div>
+</div>
+</div>
+</div>
+</div>
+<hr />
+</div>
+<div class="square-apm" id="square-apm">
+<div class="payment-apm-list" id="square-apm-list">
+<h4 class="payment-methods-header">Payment Methods</h4>
+<div id="square-payment-method" class="payment-method-container" data-id="creditcard"><img class="square-pm-icon" alt="creditcard" src="https://cdn.jotfor.ms/assets/img/payments/payment-apm-credit-card-icon.svg" /><input class="form-radio " type="radio" name="square-payment-method" data-id="creditcard" id="creditcard" value="creditcard" /><label for="creditcard">Credit Card</label>
+<table style="display:none" id="square-creditcard" class="form-address-table payment-form-table square-cc-field multiple-pm" cellPadding="0" cellSpacing="0">
+<tr>
+<td width="50%"><input type="text" id="input_43_cc_firstName" name="q43_apparel[cc_firstName]" class="form-textbox cc_firstName" data-defaultvalue="" size="20" placeholder="First Name" data-component="cc_firstName" aria-label="Credit Card First Name" aria-labelledby="" value="" /></td>
+<td width="50%"><input type="text" id="input_43_cc_lastName" name="q43_apparel[cc_lastName]" class="form-textbox cc_lastName" data-defaultvalue="" size="20" placeholder="Last Name" data-component="cc_lastName" aria-label="Credit Card Last Name" aria-labelledby="" value="" /></td>
+</tr>
+<tr class="if_cc_field">
+<td colSpan="2" width="100%">
+<tr class="if_cc_field">
+<td colSpan="2">
+<div id="card-container"></div>
+</td>
+</tr>
+</td>
+</tr>
+</table>
+</div>
+<div id="square_dummy" data-sandbox="false"></div>
+<div id="square-payment-method" class="payment-method-container" data-id="applePay"><svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 40" class="square-pm-icon" title="applePay">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M5.874 14.25c.825.07 1.65-.418 2.166-1.036.507-.635.842-1.488.756-2.358-.73.035-1.633.488-2.149 1.123-.473.548-.876 1.435-.773 2.27Zm9.815 11.205V11.892h5.028c2.596 0 4.409 1.81 4.409 4.454 0 2.645-1.848 4.472-4.478 4.472h-2.88v4.637H15.69Zm-6.902-11.04c-.727-.042-1.39.222-1.926.435-.344.137-.636.253-.858.253-.25 0-.554-.123-.895-.26-.447-.18-.958-.385-1.495-.375-1.229.017-2.372.722-3 1.844-1.288 2.245-.334 5.568.912 7.395.61.905 1.34 1.897 2.303 1.862.424-.016.728-.147 1.044-.283.363-.155.74-.317 1.328-.317.569 0 .93.157 1.275.309.33.144.646.282 1.115.274.997-.018 1.624-.905 2.234-1.81a8 8 0 0 0 .992-2.063l.005-.016-.023-.012c-.22-.102-1.903-.882-1.92-2.973-.015-1.755 1.335-2.644 1.548-2.784l.026-.017c-.86-1.288-2.2-1.427-2.665-1.462ZM28.925 25.56c1.306 0 2.518-.67 3.068-1.732h.043v1.627h1.925v-6.75c0-1.958-1.547-3.22-3.927-3.22-2.21 0-3.842 1.279-3.902 3.036h1.873c.155-.835.92-1.383 1.968-1.383 1.272 0 1.986.6 1.986 1.705v.
