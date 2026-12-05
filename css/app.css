@@ -200,3 +200,6 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 @media(min-width:640px){.pkgs{grid-template-columns:1fr 1fr}}
 .spons.wide .slogo img{height:86px;width:86%}
 .slogo{background:transparent}.spons.t0 .slogo{height:160px}.spons.t0 .slogo img{height:150px;width:94%}
+.spon{gap:6px;padding:12px 10px}.spon small{margin-top:0}
+.slinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.slinks a{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:600}
+.slinks svg{width:14px;height:14px;fill:none;stroke:#FBA504;stroke-width:1.8}
