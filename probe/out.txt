@@ -1,0 +1,139 @@
+status 200 len 540831
+
+CLASSES
+product-container-wrapper
+image-overlay-product-container
+form-product-category-item  
+form-product-item hover-product-item on_col1 show_image show_desc show_option sub_product new_ui
+form-product-item-detail new_ui
+form-checkbox form-product-has-subproducts form-product-input
+image_area form-product-image-with-options
+form-product-container
+form-product-name
+form-product-description
+form-product-details
+form-product-child-table product-table-overflow
+form-product-options-text form-sub-label payment-text
+form-product-child-label
+form-dropdown  form-subproduct-quantity form-subproduct-option
+form-product-child-price form-product-child-label
+btn-inline-product-delete
+btn-inline-product-settings
+form-product-item hover-product-item on_col2 show_image show_desc show_option sub_product new_ui
+form-product-item hover-product-item on_col3 show_image show_desc show_option sub_product new_ui
+form-product-item hover-product-item on_col1 show_image show_desc show_option sub_product full_img new_ui
+form-product-item hover-product-item on_col2 show_image show_desc show_option sub_product full_img new_ui
+form-product-item hover-product-item on_col3 show_image show_desc show_option sub_product full_img new_ui
+form-product-category-item  last_p_category
+form-product-item hover-product-item on_col1 show_image show_desc show_option new_ui
+form-checkbox  form-product-input
+form-product-item hover-product-item on_col2 show_image show_desc show_option new_ui
+form-product-item hover-product-item on_col3 show_image show_desc show_option new_ui
+
+=== "products" @-1
+
+
+=== productList @78621
+ize"],"1018":["T-Shirt Size"],"1025":["T-Shirt Size"],"1026":["Size"],"1027":["Size"],"1028":["Size"],"1029":["Size"],"1030":["Size"],"1032":["Size"]} } 
+      JotForm.handleProductLightbox();
+      JotForm.setPhoneMaskingValidator( 'input_5_full', '\u0028\u0023\u0023\u0023\u0029 \u0023\u0023\u0023\u002d\u0023\u0023\u0023\u0023' );
+      JotForm.alterTexts({"couponApply":"Apply","couponBlank":"Please enter a coupon.","couponChange":"","couponEnter":"Enter coupon","couponExpired":"Coupon is expired. Please try another one.","couponInvalid":"Coupon is invalid.","couponValid":"Coupon is valid.","productListAllText":"All","productListCategoriesText":"Categories:","productListClearSort":"Clear Sort","productListNameAZ":"Name: A to Z","productListNameZA":"Name: Z to A","productListPriceHighest":"Price: High to Low","productListPriceLowest":"Price: Low to High","productListSearchText":"Search","productListSortBy":"Sort By","shippingShipping":"Shipping","taxTax":"Tax","totalSubtotal":"Subtotal","totalTotal":"Total"}, true);
+	/*INIT-END*/
+	});
+
+   setTimeout(function() {
+JotForm.paymentExtrasOnTheFly([{"name":"monstersFootball","qid":"1","text":"Monsters Football & Cheer Merch","type":"control_head"},{"name":"fullName2","qid":"2","text":"Your Full Name:","type":"control_fullname"},{"name":"email3","qid":"3","subLabel":"[email]","text":"E-mail","type":"control_email"},{"name":"contactNumber","qid":"5","text":"Contact Number","type":"control_phone"},{"name":"submit","qid":"38","text":"Submit","type":"control_button"},{"description":"","name":"apparel","qid":"43","text":"","type":"control_square"},{"description":"","name":"athletesNamedivision","qid":"46","text":"Athlete's Name\u002FDivision:","type":"control_fullname"},{"name":"monstersPink52","qid":"52","text":"","type":"control_head"},{"name":"divider62","qid":"62","text":"Divider","type":"control_divider"},{"name":"input66","qid":"66","text":"","type":"control_head"},{"description":"null","name":"tags","qid":"67
+
+=== form-product-item @93296
+92869f398eb08e8f3d52e6.jpg" /></li>
+                  </ul>
+                  <ul class="form-overlay-item" pid="1024" hasicon="false" hasimages="true" iconvalue="">
+                    <li class="image-overlay-image"><img loading="lazy" src="https://www.jotform.com/uploads/pasillaskeyla/form_files/img_2876_b5a79ea53d13398f33399f0acf598b40.jpg" /></li>
+                  </ul>
+                </span></div>
+              <div data-wrapper-react="true"><span class="form-product-category-item  " category="2003"><strong>Fall Wear</strong><span class="selected-items-icon"></span></span><span class="form-product-item hover-product-item on_col1 show_image show_desc show_option sub_product new_ui" categories="2003" active-category="2003" pid="1026" aria-labelledby="label_43">
+                  <div data-wrapper-react="true" class="form-product-item-detail new_ui">
+                    <div class="p_col">
+                      <div class="p_checkbox"><input class="form-checkbox form-product-has-subproducts form-product-input" type="checkbox" id="input_43_1026" name="q43_apparel[][id]" data-inputname="q43_apparel[][id]" readonly="" aria-label="Select Product: Monsters Hoodie" data-is-default-required="false" data-is-default-selected="false" value="1026_expanded" />
+                        <div class="checked"></div>
+                        <div class="select_border"></div>
+                      </div>
+                    </div>
+                    <div class="p_image">
+                      <div class="image_area form-product-image-with-options">
+                        <div style="position:absolute;width:100%;height:100%"><img loading="lazy" alt="Monsters Hoodie. Gildan - Maroon" style="width:100%;height:100%;object-fit:cover" src="https://www.jotform.com/uploads/pasillaskeyla/form_files/monsters_1_a232fb870ee5575bc5b13856dd589809.png" /></div><button type="button" class="image_zoom" aria-label="View larger image: Monsters Hoodie"></button>
+                      </div>
+       
+
+=== data-price @-1
+
+
+=== pasillaskeyla @844
+l=https%3A%2F%2Fform.jotform.com%2F262045909806159" title="oEmbed Form">
+<link rel="alternate" type="text/xml+oembed" href="https://www.jotform.com/oembed/?format=xml&amp;url=https%3A%2F%2Fform.jotform.com%2F262045909806159" title="oEmbed Form">
+<meta property="og:title" content="Monsters Football &amp; Cheer Merch" >
+<meta property="og:url" content="https://form.jotform.com/262045909806159" >
+<meta property="og:description" content="Please click the link to complete this form." >
+<meta name="slack-app-id" content="AHNMASS8M">
+<meta property="og:image" content="https://www.jotform.com/uploads/pasillaskeyla/form_files/FOOTBALL.6a63c167e6bc92.79118985.png" />
+<link rel="shortcut icon" href="https://cdn.jotfor.ms/assets/img/favicons/favicon-2021-light%402x.png">
+<link rel="apple-touch-icon" href="https://cdn.jotfor.ms/assets/img/favicons/favicon-2021-light%402x.png">
+<script>
+          var favicon = document.querySelector('link[rel="shortcut icon"]');
+          window.isDarkMode = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if(favicon && window.isDarkMode) {
+              favicon.href = favicon.href.replaceAll('favicon-2021-light%402x.png', 'favicon-2021-dark%402x.png');
+          }
+      </script><link rel="canonical" href="https://form.jotform.com/262045909806159" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=1" />
+<meta name="HandheldFriendly" content="true" />
+<title>Monsters Football &amp; Cheer Merch</title>
+<link type="text/css" rel="stylesheet" href="https://cdn.jotfor.ms/stylebuilder/static/form-common.css?v=cda9d0a
+"/>
+<style type="text/css">@media print{*{-webkit-print-color-adjust: exact !important;color-adjust: exact !important;}.form-section{display:inline!important}.form-pagebreak{display:none!important}.form-section-closed{height:auto!important}.page-section{position:initial!important}}</style>
+
+      <style type="text/css">
+        .sr-only {
+   
+
+=== Fall Wear @83261
+-container">
+                    <div class="select-area" tabindex="0" role="button" aria-expanded="false"><span class="dropdown-hint">Categories:</span><span class="selected-values">All</span><i class="icon"></i></div>
+                    <div class="select-content">
+                      <div class="options">
+                        <div aria-label="Categories:" class="option selected"><input type="checkbox" readonly="" checked="" value="All" /><span>All</span></div>
+                        <div aria-label="Categories:" class="option "><input type="checkbox" readonly="" value="2003" /><span>Fall Wear</span></div>
+                        <div aria-label="Categories:" class="option "><input type="checkbox" readonly="" value="2001" /><span>Apparel</span></div>
+                        <div aria-label="Categories:" class="option "><input type="checkbox" readonly="" value="2002" /><span>Hats</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div><input type="hidden" name="simple_fpc" data-payment_type="square" data-component="payment1" value="43" /><input type="hidden" name="payment_transaction_uuid" id="paymentTransactionId" /><input type="hidden" name="payment_version" id="payment_version" value="4" /><input type="hidden" name="payment_total_checksum" id="payment_total_checksum" data-component="payment2" /><input type="hidden" name="payment_discount_value" id="payment_discount_value" data-component="payment3" />
+              <div id="image-overlay" class="overlay-content" style="display:none"><img id="current-image" /><span class="lb-prev-button">prev</span><span class="lb-next-button">next</span><span class="lb-close-button">( X )</span><span class="image-overlay-product-container">
+                  <ul class="form-overlay-item" hasicon="false" hasimages="false"></ul>
+                  <ul class="form-overlay-item" pid="1026" hasicon="false" hasimages="true" iconvalue="">
+            
+
+=== "category" @-1
+
+
+=== categories @93394
+lay-item" pid="1024" hasicon="false" hasimages="true" iconvalue="">
+                    <li class="image-overlay-image"><img loading="lazy" src="https://www.jotform.com/uploads/pasillaskeyla/form_files/img_2876_b5a79ea53d13398f33399f0acf598b40.jpg" /></li>
+                  </ul>
+                </span></div>
+              <div data-wrapper-react="true"><span class="form-product-category-item  " category="2003"><strong>Fall Wear</strong><span class="selected-items-icon"></span></span><span class="form-product-item hover-product-item on_col1 show_image show_desc show_option sub_product new_ui" categories="2003" active-category="2003" pid="1026" aria-labelledby="label_43">
+                  <div data-wrapper-react="true" class="form-product-item-detail new_ui">
+                    <div class="p_col">
+                      <div class="p_checkbox"><input class="form-checkbox form-product-has-subproducts form-product-input" type="checkbox" id="input_43_1026" name="q43_apparel[][id]" data-inputname="q43_apparel[][id]" readonly="" aria-label="Select Product: Monsters Hoodie" data-is-default-required="false" data-is-default-selected="false" value="1026_expanded" />
+                        <div class="checked"></div>
+                        <div class="select_border"></div>
+                      </div>
+                    </div>
+                    <div class="p_image">
+                      <div class="image_area form-product-image-with-options">
+                        <div style="position:absolute;width:100%;height:100%"><img loading="lazy" alt="Monsters Hoodie. Gildan - Maroon" style="width:100%;height:100%;object-fit:cover" src="https://www.jotform.com/uploads/pasillaskeyla/form_files/monsters_1_a232fb870ee5575bc5b13856dd589809.png" /></div><button type="button" class="image_zoom" aria-label="View larger image: Monsters Hoodie"></button>
+                      </div>
+                    </div>
+                    <div for="input_43_1026" class="form-product-container"><s
