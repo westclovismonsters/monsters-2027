@@ -175,7 +175,14 @@ const approved=()=>rank()>=1;
 const RL={parent:'Parent',coach:'Coach',board:'Board'};
 let ROSTERS={Senior:[],Junior:[],Peewee:[],Cheer:[]};let ROSTER_STATE='idle';let HEADSHOTS={};
 let CHATS=[];let MY_KIDS=null;
-const ADM={tab:'pending',list:null,links:[],athletes:null,err:''};
+const ADM={tab:'pending',list:null,links:[],athletes:null,err:'',team:{},sel:{}};
+// Board Admin: pick a team, then check one or more athletes to link to this person.
+function linkPicker(p,kids){const all=ADM.athletes||[];const linked=new Set(kids.map(k=>k.id));
+ if(!ADM.sel[p.id]){const said=(p.athletes||'').toLowerCase();ADM.sel[p.id]=new Set(all.filter(a=>!linked.has(a.id)&&said.includes((a.first_name+' '+a.last_name).toLowerCase())).map(a=>a.id))}
+ const sel=ADM.sel[p.id];const team=ADM.team[p.id];const list=team?all.filter(a=>a.division===team&&!linked.has(a.id)):[];
+ return `<b class="lab">Add Athletes</b><div class="tabs">${['Senior','Junior','Peewee','Cheer'].map(d=>{const n=all.filter(a=>a.division===d&&sel.has(a.id)).length;return `<button data-lteam="${p.id}|${d}" aria-pressed="${team===d}">${d}${n?` (${n})`:''}</button>`}).join('')}</div>
+${team?(list.length?`<div class="pick">${list.map(a=>`<label><input type="checkbox" data-pick="${p.id}|${a.id}"${sel.has(a.id)?' checked':''}> ${esc(a.first_name+' '+a.last_name)}</label>`).join('')}</div>`:`<small>Everyone on the ${team} roster is already linked.</small>`):(sel.size?'':`<small>Pick a team to see its athletes.</small>`)}
+${sel.size?`<button class="btn sm" data-link="${p.id}">Link ${sel.size} Athlete${sel.size===1?'':'s'}</button>`:''}`}
 const authErr=e=>{const m=String(e&&e.message||e||'');
  if(/invalid login/i.test(m))return 'That email and password don\'t match. Try again, or reset your password.';
  if(/not confirmed/i.test(m))return 'Please confirm your email first. Check your inbox for the link we sent.';
@@ -375,7 +382,6 @@ admin(){if(rank()<3)return `<div class="card authc"><h3>Board Only</h3><p class=
  if(!ADM.list){if(!ADM.err)loadAdmin();return `<div><h2>Board Admin</h2></div>${ADM.err?`<div class="ok bad">${esc(ADM.err)}</div>`:'<p class="lead">Loading accounts…</p>'}`}
  const groups={pending:ADM.list.filter(p=>p.status==='pending'),approved:ADM.list.filter(p=>p.status==='approved'),denied:ADM.list.filter(p=>p.status==='denied')};
  const L=groups[ADM.tab];const ath=Object.fromEntries((ADM.athletes||[]).map(a=>[a.id,a]));
- const opts=['Senior','Junior','Peewee','Cheer'].map(d=>`<optgroup label="${d}">${(ADM.athletes||[]).filter(a=>a.division===d).map(a=>`<option value="${a.id}">${esc(a.first_name+' '+a.last_name)}</option>`).join('')}</optgroup>`).join('');
  return `<div><h2>Board Admin</h2><p class="lead">Approve new logins, set roles and link parents to their athletes. Parents see Parent pages, coaches also see Coach pages, and board sees everything.</p></div>
 ${ADM.err?`<div class="ok bad">${esc(ADM.err)}</div>`:''}
 <div class="seg seg3">${[['pending','Pending'],['approved','Approved'],['denied','Denied']].map(([k,n])=>`<button data-at="${k}" aria-pressed="${ADM.tab===k}">${n} (${groups[k].length})</button>`).join('')}</div>
@@ -385,7 +391,7 @@ ${p.athletes?`<p class="lead sm"><b>Says their athletes are:</b> ${esc(p.athlete
 ${me?`<p class="lead sm">This is you. Another board member has to change your account.</p>`:`<div class="memact"><label>Role<select data-role-for="${p.id}">${Object.entries(RL).map(([k,n])=>`<option value="${k}"${p.role===k?' selected':''}>${n}</option>`).join('')}</select></label>
 <div class="row">${p.status!=='approved'?`<button class="btn" data-review="${p.id}" data-st="approved">Approve</button>`:`<button class="btn ghost" data-review="${p.id}" data-st="approved">Save Role</button>`}${p.status!=='denied'?`<button class="btn ghost" data-review="${p.id}" data-st="denied">${p.status==='approved'?'Remove Access':'Deny'}</button>`:''}</div></div>
 <div class="kids"><b class="lab">Linked Athletes</b>${kids.length?kids.map(k=>`<span class="chip">${esc(k.first_name+' '+k.last_name)} · ${k.division}<button data-unlink="${p.id}|${k.id}" aria-label="Unlink ${esc(k.first_name)}">×</button></span>`).join(''):'<small>None yet</small>'}
-<div class="row"><select data-link-for="${p.id}"><option value="">Choose an athlete…</option>${opts}</select><button class="btn ghost sm" data-link="${p.id}">Link</button></div></div>`}</div>`}).join('')}</div>`:`<div class="card"><p class="lead">${ADM.tab==='pending'?'No one is waiting for approval right now.':'No accounts here yet.'}</p></div>`}`}
+${linkPicker(p,kids)}</div>`}</div>`}).join('')}</div>`:`<div class="card"><p class="lead">${ADM.tab==='pending'?'No one is waiting for approval right now.':'No accounts here yet.'}</p></div>`}`}
 });
 function render(){if(!V[route])route='home';
  const gated=!approved()&&!PUBLIC_ROUTES.includes(route)||route==='account'&&!approved()&&!A.recovery;
@@ -396,7 +402,7 @@ function render(){if(!V[route])route='home';
  const tb=document.getElementById('tabs');tb.hidden=!approved();
  tb.innerHTML=TABS.map(([id,n])=>id==='_slot'?`<span class="tabph" aria-hidden="true"><i></i><span>${n}</span></span>`:`<a href="#${id}" ${id===route?'aria-current="page"':''}>${ico(id,22)}<span>${n}</span></a>`).join('');
  const m=document.getElementById('main');m.className=home?'home':'inner';m.innerHTML=gated?V.gate():V[route]();}
-addEventListener('hashchange',()=>{route=location.hash.slice(1);st.cartopen=false;render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{route=location.hash.slice(1);st.cartopen=false;if(route==='admin'||route==='home')loadAdmin();render();scrollTo(0,0)});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if('sponsor' in d){st.ctopic='Sponsorship & Fundraising';st.sent=false;location.hash='#contact';return}else if('mc' in d){st.mc=d.mc}else if('role' in d){st.role=d.role}else if('cv' in d){st.cv=d.cv}else if('ch' in d){st.ch=d.ch}else if('lfo' in d){st.lfo=d.lfo==='1'}else if('hide' in d){LF[d.hide].hid=!LF[d.hide].hid}else if('la' in d){st.la=null}else if('sv' in d){st.sv=d.sv}else if('mon' in d){st.mon=+d.mon;st.day=null}else if('day' in d){st.day=d.day}else if('div' in d){st.div=d.div}else if('add' in d){st.cart[d.add]=(st.cart[d.add]||0)+1;st.paid=false}
  else if('clear' in d){st.cart={};st.paid=false}else if('cartgo' in d){st.cartopen=true}else if('cartclose' in d){st.cartopen=false}else if('dec' in d){const k=d.dec;st.cart[k]=(st.cart[k]||0)-1;if(st.cart[k]<=0)delete st.cart[k];st.paid=false}else if('pay' in d){
@@ -417,8 +423,10 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  if('at' in d){ADM.tab=d.at;render();return}
  if('review' in d){const id=d.review,sel=document.querySelector(`[data-role-for="${id}"]`);t.disabled=true;
   const {error}=await sb.rpc('review_member',{target:id,new_status:d.st,new_role:sel?sel.value:'parent'});ADM.err=error?authErr(error):'';await loadAdmin();return}
- if('link' in d){const sel=document.querySelector(`[data-link-for="${d.link}"]`);if(!sel||!sel.value)return;t.disabled=true;
-  const {error}=await sb.from('athlete_guardians').insert({athlete_id:sel.value,user_id:d.link});ADM.err=error&&!/duplicate/.test(error.message)?authErr(error):'';await loadAdmin();return}
+ if('lteam' in d){const [u,tm]=d.lteam.split('|');ADM.team[u]=ADM.team[u]===tm?null:tm;render();return}
+ if('link' in d){const ids=[...(ADM.sel[d.link]||[])];if(!ids.length)return;t.disabled=true;t.textContent='Linking…';
+  const {error}=await sb.from('athlete_guardians').upsert(ids.map(a=>({athlete_id:a,user_id:d.link})),{onConflict:'athlete_id,user_id',ignoreDuplicates:true});
+  ADM.err=error?authErr(error):'';if(!error){ADM.sel[d.link]=new Set();ADM.team[d.link]=null}await loadAdmin();return}
  if('unlink' in d){const [u,a]=d.unlink.split('|');t.disabled=true;
   const {error}=await sb.from('athlete_guardians').delete().eq('user_id',u).eq('athlete_id',a);ADM.err=error?authErr(error):'';await loadAdmin();return}
 });
@@ -436,7 +444,7 @@ document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.f;if(!
  }catch(err){A.err=authErr(err)}
  A.busy=false;render();
  if(A.err||A.msg){const g=document.querySelector(`form[data-f="${k}"]`);if(g)Object.entries(v).forEach(([n,x])=>{const i=g.elements[n];if(i&&n!=='password')i.value=x})}});
-document.addEventListener('change',e=>{const i=e.target;if(i.dataset&&'hs' in i.dataset&&i.files[0]&&MY_KIDS){const kid=MY_KIDS.find(k=>k.id===i.dataset.hs);if(kid)uploadHeadshot(kid,i.files[0])}});
+document.addEventListener('change',e=>{const i=e.target;if(i.dataset&&'pick' in i.dataset){const [u,a]=i.dataset.pick.split('|');const s=ADM.sel[u]||(ADM.sel[u]=new Set());i.checked?s.add(a):s.delete(a);render();return}if(i.dataset&&'hs' in i.dataset&&i.files[0]&&MY_KIDS){const kid=MY_KIDS.find(k=>k.id===i.dataset.hs);if(kid)uploadHeadshot(kid,i.files[0])}});
 render();
 }
 

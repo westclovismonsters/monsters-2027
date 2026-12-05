@@ -150,6 +150,14 @@ drop policy if exists "board writes content" on public.content;
 create policy "board writes content" on public.content for all
   using (public.my_rank() >= 3) with check (public.my_rank() >= 3);
 
+-- Table and function access for logged-in users (new projects may not grant this automatically)
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles, public.admin_emails, public.athletes, public.athlete_guardians, public.content to authenticated;
+grant insert, update, delete on public.athletes, public.athlete_guardians, public.content to authenticated;
+grant execute on function public.my_rank() to authenticated;
+grant execute on function public.review_member(uuid, public.member_status, public.member_role) to authenticated;
+grant execute on function public.set_headshot(uuid, text) to authenticated;
+
 revoke all on function public.review_member(uuid, public.member_status, public.member_role) from anon;
 revoke all on function public.set_headshot(uuid, text) from anon;
 
