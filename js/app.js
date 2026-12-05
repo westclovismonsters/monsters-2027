@@ -28,6 +28,35 @@ const ATTEND_BACKUP='https://westclovismonsters.github.io/Attendance/attendance.
 const NSID_DOCS=['Birth Certificate','School Report Card','Sports Physical','Insurance Card','Headshot'];
 const NSID_HINT={0:'Must be a photo or scan of the original. Make sure all 4 corners of the document are in the frame.',1:'Must be from 2025-2026 School Year. Needs to have the school year, child name, and child grade visible.',2:'Must be valid through Dec 1, 2026.',4:'Must be on a plain background. No hats or sunglasses. Must include full shoulders, and have a shirt on.'};
 const NSID_KIDS=[{name:'Jordan Sample',team:'Junior · Football',files:{}},{name:'Ava Sample',team:'Peewee · Cheer',files:{}}];
+const MI='https://www.jotform.com/uploads/pasillaskeyla/form_files/';
+// Keyla Creates merch (read from her Jotform, 2026-12-05). [category, name, detail, from price, sizes, image]
+const MERCH_ITEMS=[
+['Fall Wear','Monsters Hoodie','Gildan · Maroon',32,'Youth XS–Adult 3XL',MI+'monsters_1_a232fb870ee5575bc5b13856dd589809.png'],
+['Fall Wear','Monsters Zip-Up','Gildan · Black',40,'Youth XS–Adult 3XL',MI+'monsters_294_864dff0754b3b47ff7b74b47d4d2d36e.jpg'],
+['Fall Wear','Monsters Crewneck','Gildan · Black',30,'Youth XS–Adult 3XL',MI+'monsters_297_a46d295b6a2ce8c656bc18474e966bc2.jpg'],
+['Fall Wear','Monsters Crewneck','Gildan · Ash',30,'Adult XS–3XL',MI+'monsters_296_0eeecc831b69ad578e9125a359a6ee73.jpg'],
+['Fall Wear','Monsters Hoodie','Gildan · Black',32,'Youth XS–Adult 3XL',MI+'monsters_0b3514c9a54e66de623a154a05c2e7d6.jpg'],
+['Fall Wear','Monsters Youth Crewneck','Gildan · Sport Grey',30,'Youth XS–XL',MI+'monsters_5_e45eb4007de8d96a194cc0b3ef178b34.png'],
+['Apparel','Monsters RISE Tee','Comfort Colors',25,'Youth XS–Adult 3XL',MI+'monsters_7_8adab871b2e86ac1ff90be21d7f4084b.png'],
+['Apparel','Monsters Football Tee','Gildan',25,'Youth XS–Adult 3XL',MI+'monsters_5_8cffec68f6e20ae569f9d7458ba7124f.png'],
+['Apparel','Monsters Football Tee','Gildan',25,'Youth XS–Adult 3XL',MI+'8_8779b1146775a318f38b60107c3639cf.png'],
+['Apparel','Monsters Football Tee','Bella+Canvas',25,'Youth XS–Adult 3XL',MI+'monsters_16_9f1c4aadb9996a73b24057c39c623de7.png'],
+['Apparel','Monsters Football Tee','Gildan',25,'Youth XS–Adult 3XL',MI+'monsters_6_9d2f3a05aaa77aa28eec41c142c89bef.png'],
+['Apparel','Monsters 2 Tee','Gildan',25,'Youth XS–Adult 3XL',MI+'monsters_17_4378a1b7b19d47bff3ea9bfa8405f7c0.png'],
+['Apparel','Monsters Football Tee','Gildan',25,'Youth XS–Adult 3XL',MI+'monsters_13_2ef922170eb3c7884929cdbff82c44b6.png'],
+['Apparel','Monsters Rhinestone Tee','Gildan',28,'Youth XS–Adult 3XL',MI+'untitled_design_9437dc3f5dc37f6501ba474362539c0f.png'],
+['Apparel','Monsters Tee','Gildan',25,'Youth XS–Adult 3XL',MI+'monsters_10_d120047717fa2e76fc12c26f383591d5.png'],
+['Apparel','Monsters Cheer Tee','Gildan',25,'Youth XS–Adult 3XL',MI+'8_2_b6404452ba2b35cd49d4bb2575f5e6be.png'],
+['Apparel','Monsters Cheer Tee','Comfort Colors',25,'Youth XS–Adult 3XL',MI+'monsters_9_6e1699b2a76d8f21ed361a9612d91829.png'],
+['Apparel','Monsters Cheer Tee','Bella+Canvas',25,'Youth XS–Adult 3XL',MI+'monsters_11_a68c391096017202b7b57d294dd893d3.png'],
+['Hats','Monsters Hat','Snapback',25,'One size',MI+'img_9126_8b6f3072aa12a4dca8f930d471edaa59.jpg'],
+['Hats','Monsters Puff Hat','Black/Khaki Snapback',30,'One size',MI+'img_9197_e431c38812c2f54dc61ddb6c7dca9903.jpg'],
+['Hats','Monsters Hat','Snapback',25,'One size',MI+'c64aef6d_349f_4596_9d32_a5db4298f3d4_877e1761656f37d9155a558b43929098.png'],
+['Hats','Monsters Hat','Snapback',25,'One size',MI+'img_9831_89782333a5a4c736aefa3de3e7f8ff90.jpg'],
+['Hats','Monsters Puff Hat','Snapback',30,'One size',MI+'img_2873_da6465d3013392288293dc1f847d6d11.jpg'],
+['Hats','Monsters Hat','Neutral/Black Snapback',25,'One size',MI+'img_2874_78c6213c4073cd33a45306d127fed130.jpg'],
+['Hats','Monsters Puff Hat','White/Maroon Snapback',30,'One size',MI+'img_2879_783f3d697c92869f398eb08e8f3d52e6.jpg'],
+['Hats','Monsters Hat','Neutral/Black Snapback',30,'One size',MI+'img_2876_b5a79ea53d13398f33399f0acf598b40.jpg']];
 const MERCH='https://pci.jotform.com/form/262045909806159';
 const SIGNUPS='https://westclovismonsters.github.io/signups-2026/Signup/signup.html';
 const COMBINE='https://monsters-combine-2026.vercel.app';
@@ -117,7 +146,7 @@ const ANN={'Parent Huddle':[{by:'Monsters Board',ago:'2h',t:'Picture day is Tues
  'Cheer':[{by:'Cheer Head Coach',ago:'3h',t:'Bows and white shoes for Saturday. Arrive 30 minutes before kickoff.'}]};
 const LF=[{k:'Found',t:'Black Nike hoodie, youth M',w:'Lincoln Elementary, Tue practice',ago:'1d',hid:false},{k:'Lost',t:'Purple water bottle with name tag',w:'Valley Oak, Sep 12 game',ago:'3d',hid:false},{k:'Found',t:'Car keys with a Monsters keychain',w:'Snack bar, Sep 12',ago:'3d',hid:false}];
 const ALBUMS=[{t:'vs Clovis Stampede',d:'2026-09-19',n:0},{t:'vs Clovis Sharks',d:'2026-09-12',n:24},{t:'@ Madtown Mayans',d:'2026-08-29',n:31},{t:'GODYFL League Carnival',d:'2026-08-22',n:18}];
-const st={cv:'ann',ch:'Parent Huddle',role:'parent',lfo:false,la:null,mon:null,day:null,div:'Senior',cart:{},sent:false,paid:false};
+const st={mc:'All',cv:'ann',ch:'Parent Huddle',role:'parent',lfo:false,la:null,mon:null,day:null,div:'Senior',cart:{},sent:false,paid:false};
 let route=(location.hash||'#home').slice(1);
 const tagc=k=>k==='Home game'?'red':k==='Away game'||k==='Playoffs'?'gold':'';
 
@@ -184,8 +213,14 @@ ${NSID_DOCS.map((t,di)=>{const f=k.files[di];return `<div class="doc"><div class
 </div>`).join('')}
 <p class="lead" style="margin:0;font-size:14px">Tip: snap a clear photo of each page, or upload a PDF.</p>`},
 attendance(){return `<div><h2>Attendance</h2><p class="lead">Take practice and game attendance.</p></div><div class="card" style="display:flex;flex-direction:column;gap:10px"><a class="btn" href="${ATTEND}" target="_blank" rel="noopener">Open attendance</a><a class="btn ghost" href="${ATTEND_BACKUP}" target="_blank" rel="noopener">Backup link</a><p class="lead" style="margin:0">Use the backup link only if the main one won't load.</p></div>`},
-merch(){return `<div><h2>Merch</h2><p class="lead">Our preferred merch partner is Keyla Creates. A portion of all sales is donated and reinvested back into the program.</p></div><div class="socials" style="margin:0"><a href="https://www.instagram.com/keyla.creates/" target="_blank" rel="noopener"><span class="si">${ico('ig',22)}</span><span><small>Instagram</small><b>@keyla.creates</b></span></a></div><a class="btn ghost" href="${MERCH}" target="_blank" rel="noopener" style="align-self:flex-start">Open Order Form Full Screen</a><iframe class="embed" src="${MERCH}" title="Monsters merch order form" loading="lazy" allow="payment"></iframe>`},
-contact(){return `<div><h2>Contact Us</h2><p class="lead">Questions, concerns, or feedback? We'd love to hear from you. Every message goes straight to the West Clovis Monsters board, and we'll get back to you within 24 to 48 hours.</p></div><div class="two"><div class="card">${st.sent?`<div class="ok"><b>Thanks!</b> This form isn't connected to the board inbox yet, so your message wasn't sent. For now, please reach out in the Parent Huddle GroupMe.</div>`:`<form id="cf" class="form cform"><label>Name<input autocomplete="name" required></label><label>Email<input type="email" autocomplete="email" required></label><label>Phone Number<input type="tel" autocomplete="tel" inputmode="tel" placeholder="(559) 555-0123" required></label><label>About<select><option>General</option><option>Registration</option><option>Volunteering</option><option>Senior</option><option>Junior</option><option>Peewee</option><option>Cheer</option><option>Feedback</option></select></label>
+merch(){const cats=['All','Fall Wear','Apparel','Hats'];const list=MERCH_ITEMS.filter(x=>st.mc==='All'||x[0]===st.mc);
+ return `<div><h2>Merch</h2><p class="lead">Our preferred merch partner is Keyla Creates. A portion of all sales is donated and reinvested back into the program.</p></div>
+<div class="socials" style="margin:0"><a href="https://www.instagram.com/keyla.creates/" target="_blank" rel="noopener"><span class="si">${ico('ig',22)}</span><span><small>Instagram</small><b>@keyla.creates</b></span></a></div>
+<div class="shipnote">${ico('merch',18)}<span>Orders are delivered at practice, about one week after you order.</span></div>
+<div class="chips">${cats.map(c=>`<button data-mc="${c}" aria-pressed="${st.mc===c}">${c}</button>`).join('')}</div>
+<div class="shop">${list.map(([c,n,d,p,sz,img])=>`<a class="prod" href="${MERCH}" target="_blank" rel="noopener"><span class="pimg"><img src="${img}" alt="${n}, ${d}" loading="lazy" onerror="this.onerror=null;this.src='assets/logo.png';this.className='ph'"></span><span class="pi"><b>${n}</b><small>${d}</small><span class="pp">${c==='Hats'?'':'From '}$${p}</span><small class="sz">${sz}</small></span><span class="btn sm">Order</span></a>`).join('')}</div>
+<p class="lead" style="margin:0;font-size:13px">Ordering opens Keyla's order form, where you pick sizes and pay.</p>`},
+contact(){return `<div><h2>Contact Us</h2><p class="lead">Questions, concerns, or feedback? We'd love to hear from you. Every message goes straight to the West Clovis Monsters board, and we'll get back to you within 24 to 48 hours.</p></div><div class="two"><div class="card">${st.sent?`<div class="ok"><b>Thanks!</b> This form isn't connected to the board inbox yet, so your message wasn't sent. For now, please reach out in the Parent Huddle GroupMe.</div>`:`<form id="cf" class="form cform"><label>Name<input autocomplete="name" required></label><label>Email<input type="email" autocomplete="email" required></label><label>Phone Number<input type="tel" autocomplete="tel" inputmode="tel" placeholder="(559) 555-0123" required></label><label>About<select><option>General</option><option>Registration</option><option>Volunteering</option><option>Feedback</option></select></label>
 <label class="full">Athlete Name(s)<input name="athlete" required></label>
 <label class="full">Message<textarea rows="4" required></textarea></label><div><button class="btn">Send Message</button></div></form>`}</div>
 <div class="card"><h3>Follow the Monsters</h3><p class="lead">Follow us and tag us in your Monsters content!</p><div class="socials"><a href="https://www.instagram.com/wcmonstersfootball/" target="_blank" rel="noopener"><span class="si">${ico('ig',22)}</span><span><small>Instagram</small><b>@wcmonstersfootball</b></span></a><a href="https://www.facebook.com/wcmonsters" target="_blank" rel="noopener"><span class="si">${ico('fb',22)}</span><span><small>Facebook</small><b>/wcmonsters</b></span></a></div></div></div>`}
@@ -198,7 +233,7 @@ function render(){if(!V[route])route='home';const home=route==='home';
  const m=document.getElementById('main');m.className=home?'home':'inner';m.innerHTML=V[route]();}
 addEventListener('hashchange',()=>{route=location.hash.slice(1);render();scrollTo(0,0)});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if('role' in d){st.role=d.role}else if('cv' in d){st.cv=d.cv}else if('ch' in d){st.ch=d.ch}else if('lfo' in d){st.lfo=d.lfo==='1'}else if('hide' in d){LF[d.hide].hid=!LF[d.hide].hid}else if('la' in d){st.la=null}else if('sv' in d){st.sv=d.sv}else if('mon' in d){st.mon=+d.mon;st.day=null}else if('day' in d){st.day=d.day}else if('div' in d){st.div=d.div}else if('add' in d){st.cart[d.add]=(st.cart[d.add]||0)+1;st.paid=false}
+ if('mc' in d){st.mc=d.mc}else if('role' in d){st.role=d.role}else if('cv' in d){st.cv=d.cv}else if('ch' in d){st.ch=d.ch}else if('lfo' in d){st.lfo=d.lfo==='1'}else if('hide' in d){LF[d.hide].hid=!LF[d.hide].hid}else if('la' in d){st.la=null}else if('sv' in d){st.sv=d.sv}else if('mon' in d){st.mon=+d.mon;st.day=null}else if('day' in d){st.day=d.day}else if('div' in d){st.div=d.div}else if('add' in d){st.cart[d.add]=(st.cart[d.add]||0)+1;st.paid=false}
  else if('clear' in d){st.cart={};st.paid=false}else if('pay' in d){st.paid=true}else return;render()});
 document.addEventListener('change',e=>{const i=e.target;if(i.dataset&&'album' in i.dataset&&i.files.length){ALBUMS[i.dataset.album].n+=i.files.length;render();return}if(i.dataset&&'kid' in i.dataset&&i.files[0]){NSID_KIDS[i.dataset.kid].files[i.dataset.doc]=i.files[0].name;render()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.f;
