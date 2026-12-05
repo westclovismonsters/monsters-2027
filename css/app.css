@@ -203,3 +203,6 @@ input,select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:9px;
 .spon{gap:6px;padding:12px 10px}.spon small{margin-top:0}
 .slinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.slinks a{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:600}
 .slinks svg{width:14px;height:14px;fill:none;stroke:#FBA504;stroke-width:1.8}
+.evimg{display:block;border-radius:10px;overflow:hidden}.evimg img{display:block;width:100%;height:auto}
+.evinfo{list-style:none;margin:2px 0;padding:0;display:grid;gap:8px;font-size:14px;line-height:1.4}.evinfo li{display:flex;gap:10px;align-items:flex-start}
+.evinfo svg{width:18px;height:18px;flex:none;margin-top:1px;fill:none;stroke:#FBA504;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.evinfo a{color:var(--ink);text-decoration:underline;text-decoration-color:#FBA504;text-underline-offset:3px}
